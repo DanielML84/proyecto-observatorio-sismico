@@ -22,9 +22,17 @@ Cada decisión indica de dónde sale: clase del profesor, decisión mía o prueb
 | 13 | Metabase en local, leyendo la base del bastión por el túnel con lector | Reutiliza lo hecho y no depende de la memoria de la EC2. Contra: solo se ve en mi PC y exige PC, túnel y lab encendidos | Clase 30/11 (da igual local o AWS) y decisión mía |
 | 14 | Parar la instancia (Stop, nunca Terminate) al terminar | Stop conserva el disco; Terminate lo elimina. La IP cambia al arrancar | Sesión 3 |
 | 15 | Nunca ejecutar docker compose down -v | Borra los volúmenes con los datos | Regla del proyecto |
+| 16 | Metabase v0.65.7.4 con su propia base PostgreSQL (`metabase-db`), puerto 3000 solo en 127.0.0.1 | Metabase guarda usuarios, preguntas y dashboards en una base propia, distinta de la analizada; el puerto no se expone a la red | Sesión 5 (comprobado) |
+| 17 | Metabase llega al túnel con `host.docker.internal:5433` | Docker Desktop en Windows ve el puerto del túnel abierto en el PC | Sesión 5 (probado con un contenedor psql y en Metabase) |
+| 18 | Un modelo de Metabase en vez de una vista de PostgreSQL | `lector` es de solo lectura y no puede crear vistas; el modelo no toca la base | Decisión mía (sesión 5) |
+| 19 | Histograma en SQL nativo con `generate_series` | El constructor dio «Types are incompatible» (causa sin confirmar) y faltaba el tramo vacío 8,0 | Sesión 5 |
+| 20 | Top 10 en barras horizontales y gráficas en un solo azul | Nombres largos y todas las cifras visibles; el color distinto no debe sugerir categorías distintas | Sesiones 10 y 11 de clase y sesión 5 |
+| 21 | Ajustes de visualización en la pregunta guardada, no en el editor de la tarjeta | El editor de la tarjeta convertía el Top 10 a barras verticales | Sesión 5 (comprobado) |
+| 22 | Guardar el dashboard también como PDF en `metabase/` | Las preguntas y el dashboard viven en el volumen de Metabase, no en Git | Decisión mía (sesión 5) |
 
 ## Pendiente de decidir o comprobar (no lo sé)
 - Si el plan gratuito de ngrok permite login de Google y si la URL se mantiene entre arranques del lab.
-- Si Metabase enlaza CSVs en la versión que usemos.
-- Si Metabase llega al túnel con host.docker.internal.
+- Si Metabase enlaza CSVs en la versión que usemos (no probado).
+- Última fecha real de los datos en vivo (22/11 o 23/11) y si `event_time` está en UTC.
+- Qué pasa en Metabase al cerrar el túnel (no probado).
 - Causa de la mediana diaria en vivo 23 frente a 43 en 2025.

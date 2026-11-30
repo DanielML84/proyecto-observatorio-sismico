@@ -5,7 +5,7 @@
 contenedor: panel (cuadro de mando), API de solo lectura y Jupyter con usuario de solo lectura. PostgreSQL sin puertos.
 **Además, el profesor pide el bastión en AWS** para practicar y conocerlo.
 Sin enunciado escrito: el profesor quiere ver cómo nos buscamos la vida.
-**30/11:** el profesor pide además **Metabase** en un contenedor, conectado a la base real, para crear cuadros de mando (da igual local o AWS). Decidido: local, por el túnel (Fase 6).
+**30/11:** el profesor pide además **Metabase** en un contenedor, conectado a la base real, para crear cuadros de mando (da igual local o AWS). Hecho en local, por el túnel (Fase 6); dashboard terminado el 30/11.
 
 Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · `[-]` descartado · ⚑ = hacer commit al terminar (lo hace Daniel)
 
@@ -51,13 +51,14 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · `[-]` descartado ·
 - [x] 10. Limpieza comprobada: en `copias-bd` solo quedan `observatorio.dump.asym.gpg` y `bastion-publica.asc`
 
 ## Fase 6 · Metabase (pedido por el profesor el 30/11)
-- [ ] 1. En el PC de casa: arrancar lab e instancia, copiar la IP nueva y abrir el túnel SSH
-- [ ] 2. Docker Desktop: contenedor con la base propia de Metabase y contenedor Metabase (puerto 3000 solo en local) ⚑
-- [ ] 3. Asistente inicial: administrador y conexión a la base del bastión con `lector` (host previsto `host.docker.internal`, puerto 5433; por comprobar)
-- [ ] 4. Preguntas y cuadro de mando equivalentes a los del cuaderno ⚑
+- [x] 1. En el PC de casa: lab e instancia arrancados, IP nueva y túnel SSH abierto (30/11)
+- [x] 2. Docker Desktop: contenedor con la base propia de Metabase y contenedor Metabase v0.65.7.4 (puerto 3000 solo en local) ⚑
+- [x] 3. Asistente inicial y conexión a la base del bastión con `lector` por `host.docker.internal:5433` (comprobado)
+- [x] 4. Modelo «Eventos M≥4» y 8 preguntas guardadas, contrastadas con el cuaderno ⚑ (viven en el volumen de Metabase, no en Git)
+- [x] 4b. Dashboard «Observatorio de actividad sísmica» (layout en Z, un solo azul, ejes en español, nota explicativa) y PDF exportado ⚑
 - [ ] 5. Probar el enlace con CSVs (por confirmar que se puede)
 - [ ] 6. (Opcional) ngrok para verlo desde otro ordenador: requiere PC, túnel y lab encendidos
-- [ ] 7. Al acabar: cerrar túnel, parar contenedores (nunca `down -v`) y parar la instancia
+- [ ] 7. Al acabar cada sesión: cerrar túnel, `docker compose stop` (nunca `down -v`) y parar la instancia (30/11: pendiente de hacer al terminar)
 
 ## Fase 5 · Pruebas de seguridad y documentación
 - [ ] El 5432 no responde desde fuera (ni en el PC ni en AWS)
@@ -72,5 +73,7 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · `[-]` descartado ·
 - ¿El plan gratuito de ngrok permite una sola URL para panel, API y Jupyter?
 - Límite de instancias a la vez (apartado Amazon EC2 del Readme, sin leer).
 - Mediana diaria en vivo 23 frente a 43 en 2025: ¿actividad real, huecos de ingesta o límite del feed? Comparar un mismo día con la descarga mensual de USGS.
-- ¿Llega Metabase (Docker en Windows) al túnel con `host.docker.internal`? ¿Enlaza CSVs en nuestra versión?
+- ¿Enlaza Metabase CSVs en nuestra versión? (el túnel con `host.docker.internal` ya está comprobado)
+- La última fecha real de los datos en vivo: el dashboard dice 22/11 y otras notas decían 23/11. Comprobar en la base.
+- ¿Es UTC la hora de `event_time`? No verificado en la base.
 - ¿Cómo se pasa a Colab? (la IP de Colab cambia; haría falta el túnel SSH desde el cuaderno; sin probar).

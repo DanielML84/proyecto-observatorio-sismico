@@ -5,6 +5,65 @@ Formato: qué se hizo · decisiones · problemas y solución · commits · dudas
 
 ---
 
+## Sesión 5 · Lunes 30/11/2026 (tarde-noche) · Metabase local y dashboard terminado
+
+### Qué se hizo
+1. En el PC de casa: laboratorio e instancia arrancados, IP nueva, huella ED25519 reconocida en `known_hosts` y túnel `-L 5433:127.0.0.1:5432` abierto (`Test-NetConnection` → `TcpTestSucceeded True`).
+2. Carpeta `docs/practica-acceso-seguro/metabase/` con `docker-compose.yml` comentado línea a línea y `.env.example`:
+   servicio `metabase-db` (postgres:17-alpine, sin puertos, volumen `metabase-db-data`, healthcheck) y servicio `metabase`
+   (`metabase/metabase:latest`, puerto publicado solo en `127.0.0.1:3000`). La contraseña va en `.env`, que está en `.gitignore` (comprobado con `git check-ignore`).
+3. Metabase **v0.65.7.4** levantado con `docker compose up -d`; asistente inicial y conexión a la base del bastión con `lector`
+   (host `host.docker.internal`, puerto 5433; ruta comprobada antes con un contenedor `psql` desechable: `current_user = lector`).
+4. Comprobaciones: 7 tablas visibles; `evento_actual` con 23.772 filas; con el filtro M≥4 y sin las filas `prueba` salen 18.830.
+5. **Modelo** «Eventos M≥4» (SQL nativo con `LEFT JOIN pais`, M≥4, sin `prueba%`, columna `periodo` En vivo / Histórico 2025 y país «Sin país asignado»).
+6. **8 preguntas guardadas** y contrastadas con el cuaderno: línea «Terremotos M≥4 por día (en vivo)» (valores idénticos), «Top 10 países 2025» (mismo orden),
+   histograma de magnitudes (SQL con `generate_series`, cuentas 9.743 / 6.430 / 1.615 / 369 / 100 / 29 / 9 / 6 / 0 / 1), «10 mayores terremotos»
+   (idénticos salvo el orden de los empates), tres números (6,9 · 23 · 4,65) y tabla «Comparación en vivo frente a 2025»
+   (mediana diaria 23 / 43 / −47 %; mayor terremoto 6,9 / 8,8 / −1,9; M≥5 por día 4,65 / 5,83 / −20 %).
+7. **Dashboard «Observatorio de actividad sísmica»**, de arriba abajo: 3 números → comparación → línea + top 10 → histograma → tabla de los 10 mayores → nota explicativa.
+   Un solo azul, ejes y columnas en español, cifra sobre las barras. Exportado a PDF: `metabase/dashboard-observatorio-sismico.pdf` (evidencia para el README y el vídeo).
+   El enlace local es `http://localhost:3000/dashboard/2-observatorio-de-actividad-sismica` (solo funciona en mi PC).
+
+### Decisiones
+- Metabase en local, leyendo la base del bastión por el túnel con `lector` (opción 2 de la sesión 4); sin cambios.
+- Un **modelo** de Metabase en vez de una vista de PostgreSQL, porque `lector` es de solo lectura y no puede crear vistas.
+- Histograma en **SQL nativo** (el constructor de preguntas daba «Types are incompatible» con `floor([Mag]*2)/2`; causa sin confirmar) con `generate_series` para que salga el tramo vacío 8,0.
+- Top 10 en barras **horizontales** (Row): los nombres de país son largos y así caben todas las cifras.
+- Principios de las sesiones 10 y 11: lectura en Z, pocas gráficas, color con significado (un solo tono), barras desde cero, contexto en cada número.
+- Los ajustes de visualización se hacen **en la pregunta guardada** (Replace original question), no en el editor de la tarjeta del dashboard.
+
+### Problemas y solución
+| Problema | Solución |
+|---|---|
+| «Password is incorrect» al conectar Metabase | No era la contraseña: el nombre de usuario estaba mal (`lector`). Antes se había verificado la ruta con un contenedor `psql` |
+| `.env.example` renombrado a `.env` y sobrescrito | Recreado `.env.example`; el `.env` real está ignorado por Git y no se comparte |
+| El menú New de esta versión no ofrece «Model» | Guardar la pregunta y, desde «…», «Turn this into a model» |
+| Dos preguntas con filtro «contiene» en vez de «es» y un duplicado incompleto | Corregir a «es / no es»; el duplicado, a la papelera y renombrar la pregunta de la línea |
+| `floor([Mag]*2)/2` → «Types are incompatible»; luego faltaba el tramo 8,0 | SQL nativo con `generate_series` y `LEFT JOIN` |
+| 9 pestañas en el dashboard (usé el + de las pestañas en vez del de tarjetas) | Borrar las vacías; el + de arriba añade tarjetas |
+| «Other (2)» en el Top 10 | Metabase agrupa categorías cuando la tarjeta es baja; se hizo más alta |
+| El editor de la tarjeta convertía el Top 10 a barras verticales (etiquetas inclinadas y cifras ocultas) | Quitar y volver a añadir la tarjeta y ajustar todo en la pregunta guardada |
+
+### Dudas abiertas (no lo sé)
+- **Mediana 23 frente a 43:** ¿actividad real, huecos de ingesta o límite del feed? Comparar un mismo día en el feed y en la descarga mensual de USGS.
+- El dashboard y la nota dicen que «en vivo» llega hasta el 22/11 y las notas anteriores hablaban del 23/11: comprobar la última fecha real en la base.
+- Si la hora de `event_time` es UTC: coincide con el registro público del terremoto de Kamchatka (29/07/2025, 23:24), pero no está verificado en la base.
+- Si Metabase enlaza CSVs en esta versión (no probado).
+- Ver el dashboard desde otro ordenador (ngrok/login de Google): no probado; el plan gratuito y la URL estable por confirmar.
+- Qué pasa en Metabase al cerrar el túnel: no probado.
+
+### Commits
+- Pendientes (los hace Daniel; **nunca** `.env`): `metabase/docker-compose.yml`, `metabase/.env.example`, `metabase/dashboard-observatorio-sismico.pdf`,
+  `bitacora.md`, `roadmap.md`, `memoria-practica.md`, `defensa-practica.md` y, si aún no se hizo, `analisis_lector.ipynb` y los dos informes PDF.
+  Mensaje sugerido: `Práctica acceso seguro: Metabase local con dashboard del observatorio y documentación`.
+- Las preguntas y el dashboard viven en el volumen de Metabase, no en Git; por eso se guarda el PDF.
+
+### Siguiente paso
+- Apagar todo: cerrar el túnel (Ctrl+C), `docker compose stop` en `docs\practica-acceso-seguro\metabase` (nunca `down -v`), Stop de la instancia EC2 y, si se quiere, End Lab.
+- Después: investigar la mediana 23 frente a 43, probar el enlace de CSV y repasar la defensa.
+
+---
+
 ## Sesión 4 · Sábado 28/11 (tarde) y lunes 30/11/2026 · Cuadro de mando en el cuaderno y giro a Metabase
 
 ### Qué se hizo

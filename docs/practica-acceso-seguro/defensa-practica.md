@@ -40,7 +40,7 @@ Una propia, donde guarda usuarios, preguntas y dashboards, y otra que es la que 
 El profesor dijo que da igual. En local reutilizo el túnel y el usuario lector y no dependo de la memoria de la EC2. A cambio, solo se ve en mi PC mientras PC, túnel y lab estén encendidos.
 
 **12. ¿Qué pasa si cierras el túnel?**
-Metabase pierde la conexión con la base del bastión y no puede consultar datos. Lo comprobaré al probarlo.
+Metabase pierde la conexión con la base del bastión y no puede consultar datos, porque lee por el túnel. No lo he probado todavía; lo comprobaría cerrando el túnel y recargando una pregunta.
 
 **13. ¿Metabase o el cuaderno?**
 Metabase es visual y fácil de compartir. El cuaderno da más control y es reproducible con código.
@@ -58,3 +58,28 @@ Porque el sistema de captura estuvo apagado desde entonces.
 ## Operación
 **17. ¿Por qué Stop y no Terminate?**
 Stop apaga la instancia y conserva el disco; Terminate la elimina con todo lo que contiene. La IP pública cambia al arrancar de nuevo.
+
+## Metabase en la práctica (sesión 5)
+**18. ¿Cómo llega Metabase, dentro de Docker, a una base que está en AWS?**
+Por el túnel SSH que abro en mi PC (`-L 5433`). Desde el contenedor uso `host.docker.internal:5433`, que apunta al PC. Lo comprobé antes con un contenedor `psql` desechable.
+
+**19. ¿Por qué falló la primera conexión y cómo lo resolviste?**
+Metabase decía «password incorrect», pero el fallo era el nombre de usuario (`lector`). Verifiqué la ruta y la contraseña por separado antes de tocar nada más.
+
+**20. ¿Por qué un modelo y no una vista de PostgreSQL?**
+Porque `lector` es de solo lectura y no puede crear vistas. El modelo de Metabase se guarda en su base propia y no modifica la base de datos analizada.
+
+**21. ¿Cómo sabes que los números de Metabase son correctos?**
+Los comparé con el cuaderno: la serie diaria coincide, el top 10 de países sale en el mismo orden, los tres números (23, 6,9 y 4,65) coinciden y la tabla de los 10 mayores es igual salvo el orden de los empates. No he hecho una comparación fila a fila.
+
+**22. ¿Por qué el Top 10 es de barras horizontales?**
+Los nombres de país son largos; en horizontal caben enteros y se ven todas las cifras. En vertical los nombres salían inclinados y se ocultaban cifras.
+
+**23. ¿Qué criterios de diseño aplicaste al dashboard?**
+Lectura en Z (números arriba, detalle abajo), pocas gráficas, un solo color para no sugerir categorías, barras desde cero, ejes y columnas en español y una nota que dice qué cubren los datos. Salen de las sesiones 10 y 11.
+
+**24. ¿Qué limitaciones tienen los datos del dashboard?**
+El periodo «en vivo» es corto (hasta el 22/11 según el dashboard; por confirmar si la base llega al 23/11) porque el sistema estuvo apagado, así que «M≥5 por día» se basa en pocos días. Además, la mediana en vivo (23) es menor que la de 2025 (43) y no sé aún por qué.
+
+**25. ¿Dónde está guardado el dashboard?**
+En el volumen de la base propia de Metabase en mi PC, no en Git. Por eso guardé una exportación en PDF en la carpeta `metabase/`. Para usarlo hacen falta PC, túnel y laboratorio encendidos.

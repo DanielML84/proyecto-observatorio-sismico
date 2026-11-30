@@ -1,0 +1,44 @@
+# Metabase en local (Docker Desktop) para la práctica de acceso seguro.
+# Dos contenedores: la base PROPIA de Metabase y Metabase.
+# La base REAL (la del bastión) NO se declara aquí: se conecta después desde la
+# interfaz de Metabase, por el túnel SSH, con el usuario de solo lectura "lector".
+
+services:
+  # --- Base de datos propia de Metabase (guarda usuarios, preguntas y dashboards) ---
+  metabase-db:
+    image: postgres:17-alpine            # misma versión de PostgreSQL que usa el resto del proyecto
+    container_name: metabase-db          # nombre fijo, para reconocerlo en "docker ps"
+    restart: unless-stopped              # se reinicia solo, salvo que lo pares tú
+    environment:
+      POSTGRES_USER: metabase            # usuario de ESTA base (no es el de la base real)
+      POSTGRES_DB: metabaseappdb         # nombre de la base propia de Metabase
+      POSTGRES_PASSWORD: ${MB_DB_PASS}   # se lee del archivo .env (no se escribe aquí)
+    volumes:
+      - metabase-db-data:/var/lib/postgresql/data   # disco persistente: sobrevive a reinicios
+    healthcheck:                         # Docker comprueba si la base ya está lista
+      test: ["CMD-SHELL", "pg_isready -U metabase -d metabaseappdb"]
+      interval: 5s                       # cada cuántos segundos comprueba
+      timeout: 5s                        # cuánto espera la respuesta
+      retries: 10                        # cuántos fallos tolera antes de darla por mala
+    # SIN "ports": esta base no se publica fuera de Docker; solo la ve Metabase
+
+  # --- Metabase (la aplicación de cuadros de mando) ---
+  metabase:
+    image: metabase/metabase:latest      # imagen oficial; anotaremos la versión real al arrancar
+    container_name: metabase
+    restart: unless-stopped
+    depends_on:
+      metabase-db:
+        condition: service_healthy       # no arranca hasta que su base esté lista
+    ports:
+      - "127.0.0.1:3000:3000"            # SOLO accesible desde este PC (no desde la red)
+    environment:                         # dónde guarda Metabase su información interna
+      MB_DB_TYPE: postgres
+      MB_DB_DBNAME: metabaseappdb
+      MB_DB_PORT: 5432
+      MB_DB_USER: metabase
+      MB_DB_PASS: ${MB_DB_PASS}          # la misma contraseña, leída de .env
+      MB_DB_HOST: metabase-db            # nombre del contenedor anterior (red interna de Docker)
+
+volumes:
+  metabase-db-data:                      # volumen con nombre: aquí viven los datos de Metabase
