@@ -1,0 +1,30 @@
+# Memoria · Práctica de acceso seguro (decisiones)
+
+Archivo propio de la práctica. No sustituye a `docs/memoria.md` del proyecto original.
+Cada decisión indica de dónde sale: clase del profesor, decisión mía o prueba hecha (ver `bitacora.md`).
+
+## Anexo A · Decisiones
+
+| # | Decisión | Motivo | Origen |
+|---|---|---|---|
+| 1 | PostgreSQL nunca se expone a internet | Una base de datos abierta es un blanco de ataques; `ngrok tcp 5432` está prohibido | Clase 26/11 |
+| 2 | Bastión en una EC2 de AWS | Es la única puerta de entrada y se puede vigilar | Pedido por el profesor |
+| 3 | Una sola EC2 (opción A) | Más simple. La opción B (dos EC2) queda como ampliación | Decisión mía (sesión 3) |
+| 4 | Security group: SSH solo desde mi IP (/32) | Reduce quién puede intentar entrar | Sesión 3 |
+| 5 | Par de claves ed25519 creado en mi PC, solo la pública a AWS | La privada no sale de mi equipo | Clase 26/11 y sesión 3 |
+| 6 | Verificar la huella ED25519 del servidor en la primera conexión | Para no conectarme a un servidor suplantado | Clase 26/11 y sesión 3 |
+| 7 | PostgreSQL 17-alpine en el bastión, publicado solo en 127.0.0.1 | Misma versión que el proyecto; un pg_dump de versión más nueva puede no restaurarse en una más antigua | Sesión 3 |
+| 8 | Acceso con túnel SSH (-L 5433:127.0.0.1:5432) | La base solo se alcanza a través del túnel cifrado | Sesión 3 |
+| 9 | Usuario lector con dos capas (GRANT SELECT y default_transaction_read_only) | Mínimo privilegio; cada capa funciona por separado (probado) | Sesión 3 |
+| 10 | Copia con pg_dump -Fc y cifrado GPG asimétrico | La clave privada nunca sale del bastión; solo viaja la pública | Sesión 3 |
+| 11 | Contraseñas pedidas con read -s o getpass | No quedan escritas en comandos, scripts ni chat | Sesión 3 |
+| 12 | Cuadro de mando descriptivo, sin KPIs ni objetivos, con M>=4 | Solo representar los datos que ya tenemos; el programa ya filtra M>=4 | Decisión mía (28/11) |
+| 13 | Metabase en local, leyendo la base del bastión por el túnel con lector | Reutiliza lo hecho y no depende de la memoria de la EC2. Contra: solo se ve en mi PC y exige PC, túnel y lab encendidos | Clase 30/11 (da igual local o AWS) y decisión mía |
+| 14 | Parar la instancia (Stop, nunca Terminate) al terminar | Stop conserva el disco; Terminate lo elimina. La IP cambia al arrancar | Sesión 3 |
+| 15 | Nunca ejecutar docker compose down -v | Borra los volúmenes con los datos | Regla del proyecto |
+
+## Pendiente de decidir o comprobar (no lo sé)
+- Si el plan gratuito de ngrok permite login de Google y si la URL se mantiene entre arranques del lab.
+- Si Metabase enlaza CSVs en la versión que usemos.
+- Si Metabase llega al túnel con host.docker.internal.
+- Causa de la mediana diaria en vivo 23 frente a 43 en 2025.
