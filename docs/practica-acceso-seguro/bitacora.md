@@ -5,6 +5,52 @@ Formato: qué se hizo · decisiones · problemas y solución · commits · dudas
 
 ---
 
+## Sesión 4 · Sábado 28/11 (tarde) y lunes 30/11/2026 · Cuadro de mando en el cuaderno y giro a Metabase
+
+### Qué se hizo
+1. Cuaderno `analisis_lector.ipynb` rehecho (25 celdas): conexión como `lector` por el túnel, cuadro de mando descriptivo con Plotly
+   (3 indicadores, serie diaria en vivo frente a 2025 con banda P10–P90, top 10 de países, histograma de magnitudes, tabla de los
+   10 mayores) y un **Anexo A** de exploración y calidad del dato (no son KPIs). Todo con **M≥4**, igual que el programa.
+2. Ejecutado por Daniel contra la base real. Resumen impreso: mediana diaria M≥4 en vivo **23** frente a **43** en 2025 (rango P10–P90: 31–68);
+   mayor terremoto en vivo **M6.9** (22 km WNW de Ondores, Perú) frente a **M8.8** en 2025; M≥5 por día **4,65** en vivo (107 eventos en 23 días)
+   frente a **5,83** en 2025 (2129 eventos); **78 %** de 2025 sin país asignado (la mayoría ocurre en el mar).
+3. Informes en PDF para estudiar y explicar al profesor: `informe-practica-acceso-seguro.pdf` e `informe-estudio-practica-metabase.pdf`
+   (este último con conceptos, plan y 10 preguntas de repaso con respuesta modelo).
+4. Limpieza comprobada: en `C:\Users\Usuario\copias-bd` solo quedan `observatorio.dump.asym.gpg` y `bastion-publica.asc` (los volcados sin cifrar ya no existen).
+   Instancia parada con Stop (no Terminate) y laboratorio cerrado al acabar el 28/11.
+5. **30/11, el profesor en clase:** montar **Metabase** en un contenedor, conectarlo a la base de datos real, crear vistas/tablas personalizadas
+   a partir de sus campos y construir cuadros de mando; también se pueden enlazar CSVs aparte. Dijo que da igual montarlo en local o en AWS.
+
+### Decisiones
+- **Cuadro de mando descriptivo, sin KPIs ni objetivos** (decisión de Daniel): solo representar los datos que ya tenemos (mayores terremotos, comparación con 2025).
+- Datos filtrados a M≥4 (el programa ya usa ese filtro). Se excluyen las 3 filas `prueba-faq12`.
+- **Metabase en local** (Docker Desktop, en el PC de casa), leyendo la base del bastión por el túnel SSH con el usuario `lector` (opción 2).
+  Motivo: reutiliza lo hecho y no depende de la memoria de la EC2. Contra: solo se ve en el PC y requiere PC, túnel y lab encendidos.
+- Una sola EC2 (opción A), sin cambios.
+
+### Problemas y solución
+| Problema | Solución |
+|---|---|
+| Propuse KPIs con objetivos y semáforo sin que fuera lo que Daniel quería | Descartados; se rehízo como cuadro descriptivo |
+| VS Code mantenía el cuaderno antiguo | Cerrar la pestaña sin guardar y reabrir; en disco estaba intacto |
+| En el render de prueba la tabla se cortaba (8 de 10 filas) | Ajustar alturas y filas del subplot; comprobado |
+
+### Dudas abiertas (no lo sé)
+- **Mediana 23 frente a 43:** ¿actividad real, huecos de ingesta o límite del feed? Pendiente de comparar un mismo día en el feed y en la descarga mensual de USGS.
+- ¿Llega Metabase, desde Docker en Windows, al túnel con `host.docker.internal`? Por probar.
+- ¿Permite Metabase enlazar CSVs en la versión que usemos? No se pudo confirmar.
+- ¿El plan gratuito de ngrok permite login de Google, y se mantiene la URL entre arranques del lab?
+- Los datos en vivo llegan hasta el 23/11 (sistema apagado).
+
+### Commits
+- Pendientes (los hace Daniel): `analisis_lector.ipynb`, los dos PDF, `bitacora.md` y `roadmap.md`.
+  Mensaje sugerido: `Práctica acceso seguro: cuadro de mando descriptivo en el cuaderno, informes y plan de Metabase`.
+
+### Siguiente paso
+- En el PC de casa: arrancar lab e instancia, abrir el túnel y, con Docker Desktop, levantar Metabase y su base propia (plan en la Fase 6 del roadmap).
+
+---
+
 ## Sesión 3 · Sábado 28/11/2026 · Bastión funcionando: túnel, solo lectura y copia cifrada
 
 ### Qué se hizo

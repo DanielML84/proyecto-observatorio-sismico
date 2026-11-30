@@ -5,8 +5,9 @@
 contenedor: panel (cuadro de mando), API de solo lectura y Jupyter con usuario de solo lectura. PostgreSQL sin puertos.
 **Además, el profesor pide el bastión en AWS** para practicar y conocerlo.
 Sin enunciado escrito: el profesor quiere ver cómo nos buscamos la vida.
+**30/11:** el profesor pide además **Metabase** en un contenedor, conectado a la base real, para crear cuadros de mando (da igual local o AWS). Decidido: local, por el túnel (Fase 6).
 
-Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · ⚑ = hacer commit al terminar (lo hace Daniel)
+Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · `[-]` descartado · ⚑ = hacer commit al terminar (lo hace Daniel)
 
 ---
 
@@ -16,9 +17,10 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · ⚑ = hacer commit 
 - [ ] Comprobar `.gitignore`: `.env`, `*.pem`, claves y backups fuera de Git ⚑
 
 ## Fase 1 · Cuadro de mando (sesiones 10 y 11)
-- [ ] Fichas SMART de los KPIs (fórmula, objetivo, umbral, de qué campo de la API sale)
+- [x] Cuadro de mando **descriptivo** en el cuaderno `analisis_lector.ipynb`, sin KPIs ni objetivos (decisión de Daniel, 28/11) ⚑
+- [-] ~~Fichas SMART de los KPIs~~ descartado el 28/11 (no hay objetivos)
 - [ ] Endpoint o campos nuevos en la API si hacen falta ⚑
-- [ ] Fila de KPIs en Angular: semáforo (≥100 % / 80–99 % / <80 %), delta y tendencia (±5 %) ⚑
+- [-] ~~Fila de KPIs en Angular con semáforo~~ descartado el 28/11 (no hay objetivos)
 - [ ] Reordenar el panel con el layout de la sesión 10 (KPIs arriba, gráficos, tabla abajo) ⚑
 - [ ] 2 visualizaciones nuevas + interactividad ⚑
 
@@ -31,7 +33,7 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · ⚑ = hacer commit 
 ## Fase 3 · Jupyter
 - [ ] Contenedor `jupyter` en la red de Docker, sin puerto publicado a internet ⚑
 - [x] Usuario de PostgreSQL de solo lectura `lector` (`GRANT SELECT` + sesión en solo lectura) creado en el bastión (28/11) ⚑
-- [ ] Notebook de ejemplo con `psycopg` + pandas
+- [x] Notebook con `psycopg` + pandas + Plotly (`analisis_lector.ipynb`, ejecutado el 28/11) ⚑
 - [x] Comprobar: `lector` no puede `INSERT`, `DROP` ni `DELETE` (probado con `psycopg` por el túnel; `permission denied` y `read-only transaction`)
 
 ## Fase 4 · Bastión en AWS (práctica pedida por el profesor)
@@ -45,8 +47,17 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · ⚑ = hacer commit 
 - [x] 6. PostgreSQL 17 (misma versión que el proyecto) en Docker con `-p 127.0.0.1:5432:5432`; `pg_dump -Fc` en el PC → cifrado con GPG **asimétrico** (par creado en el bastión, solo la pública viaja) → `scp` → descifrado y `pg_restore` en una sola orden. Comprobado: 23772 / 28059 / 143 filas ⚑ (evidencia)
 - [x] 7. Túnel `ssh -L 5433:127.0.0.1:5432` y conexión con `psycopg` desde el PC ⚑ (evidencia)
 - [ ] 8. (Opcional) VSCode Remote-SSH y pgAdmin por el túnel
-- [ ] 9. Apagar/terminar las instancias al acabar para no gastar créditos (cada vez que se termine de trabajar)
-- [ ] 10. Limpieza: borrar `observatorio.dump` (sin cifrar) y `observatorio.dump.gpg` (prueba simétrica) de `C:\Users\Usuario\copias-bd`
+- [x] 9. Instancia parada (Stop) y lab cerrado el 28/11. **Repetir cada vez que se termine de trabajar**
+- [x] 10. Limpieza comprobada: en `copias-bd` solo quedan `observatorio.dump.asym.gpg` y `bastion-publica.asc`
+
+## Fase 6 · Metabase (pedido por el profesor el 30/11)
+- [ ] 1. En el PC de casa: arrancar lab e instancia, copiar la IP nueva y abrir el túnel SSH
+- [ ] 2. Docker Desktop: contenedor con la base propia de Metabase y contenedor Metabase (puerto 3000 solo en local) ⚑
+- [ ] 3. Asistente inicial: administrador y conexión a la base del bastión con `lector` (host previsto `host.docker.internal`, puerto 5433; por comprobar)
+- [ ] 4. Preguntas y cuadro de mando equivalentes a los del cuaderno ⚑
+- [ ] 5. Probar el enlace con CSVs (por confirmar que se puede)
+- [ ] 6. (Opcional) ngrok para verlo desde otro ordenador: requiere PC, túnel y lab encendidos
+- [ ] 7. Al acabar: cerrar túnel, parar contenedores (nunca `down -v`) y parar la instancia
 
 ## Fase 5 · Pruebas de seguridad y documentación
 - [ ] El 5432 no responde desde fuera (ni en el PC ni en AWS)
@@ -60,4 +71,6 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · ⚑ = hacer commit 
 - Cifrado de la copia: se hizo asimétrico (par GPG en el bastión). ¿Es lo que el profesor espera? (Daniel cree que sí).
 - ¿El plan gratuito de ngrok permite una sola URL para panel, API y Jupyter?
 - Límite de instancias a la vez (apartado Amazon EC2 del Readme, sin leer).
+- Mediana diaria en vivo 23 frente a 43 en 2025: ¿actividad real, huecos de ingesta o límite del feed? Comparar un mismo día con la descarga mensual de USGS.
+- ¿Llega Metabase (Docker en Windows) al túnel con `host.docker.internal`? ¿Enlaza CSVs en nuestra versión?
 - ¿Cómo se pasa a Colab? (la IP de Colab cambia; haría falta el túnel SSH desde el cuaderno; sin probar).
