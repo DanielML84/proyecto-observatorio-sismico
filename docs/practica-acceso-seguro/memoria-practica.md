@@ -29,6 +29,10 @@ Cada decisión indica de dónde sale: clase del profesor, decisión mía o prueb
 | 20 | Top 10 en barras horizontales y gráficas en un solo azul | Nombres largos y todas las cifras visibles; el color distinto no debe sugerir categorías distintas | Sesiones 10 y 11 de clase y sesión 5 |
 | 21 | Ajustes de visualización en la pregunta guardada, no en el editor de la tarjeta | El editor de la tarjeta convertía el Top 10 a barras verticales | Sesión 5 (comprobado) |
 | 22 | Guardar el dashboard también como PDF en `metabase/` | Las preguntas y el dashboard viven en el volumen de Metabase, no en Git | Decisión mía (sesión 5) |
+| 23 | Entrega del jueves 03/12: cuaderno Colab/Jupyter con KPIs, gráficas y resumen de datos (tablas) conectado a la base del proyecto | Apartado nuevo del profesor; es lo prioritario | Profesor, 01/12 |
+| 24 | MCP con un agente: ampliación opcional, empezando por el de Metabase | El profesor lo planteó como ampliación; el de Metabase no obliga a dar escritura sobre la base real | Profesor y decisión mía (01/12) |
+| 25 | No dar escritura a un agente sobre la base real; si hacen falta vistas, usuario aparte con permisos solo en un esquema propio | Mantener el mínimo privilegio de `lector` | Decisión mía (01/12), propuesta sin probar |
+| 26 | Rotular los 3 indicadores como KPI sin objetivos inventados | El profesor usa la palabra KPI; no sabemos si exige objetivos | Decisión mía (01/12), por confirmar |
 
 ## Pendiente de decidir o comprobar (no lo sé)
 - Si el plan gratuito de ngrok permite login de Google y si la URL se mantiene entre arranques del lab.
@@ -36,3 +40,7 @@ Cada decisión indica de dónde sale: clase del profesor, decisión mía o prueb
 - Última fecha real de los datos en vivo (22/11 o 23/11) y si `event_time` está en UTC.
 - Qué pasa en Metabase al cerrar el túnel (no probado).
 - Causa de la mediana diaria en vivo 23 frente a 43 en 2025.
+- Si el profesor espera objetivos en los KPIs.
+- Si ejecutará el cuaderno o solo lo leerá, y para qué quiere el PC encendido el jueves.
+- Duración de la sesión del laboratorio de AWS Academy.
+- Si Metabase 0.65 incluye el MCP con escritura (README de terceros; falta la documentación oficial) y si el login de Google de ngrok bloquea al cliente MCP.

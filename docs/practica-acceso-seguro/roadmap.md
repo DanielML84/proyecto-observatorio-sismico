@@ -60,6 +60,23 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · `[-]` descartado ·
 - [ ] 6. (Opcional) ngrok para verlo desde otro ordenador: requiere PC, túnel y lab encendidos
 - [ ] 7. Al acabar cada sesión: cerrar túnel, `docker compose stop` (nunca `down -v`) y parar la instancia (30/11: pendiente de hacer al terminar)
 
+## Fase 7 · Entrega del jueves 03/12 (el cuaderno) — PRIORIDAD
+Apartado nuevo del profesor (01/12): *entregar un cuaderno Colab/Jupyter que se conecte a la base de datos del proyecto y muestre un cuadro de mandos con KPIs, gráficas y resumen de datos (tablas, etc.)*. Lo del jueves es seguro. El profesor pidió dejar el ordenador encendido ese día (motivo por confirmar).
+- [ ] 1. Revisar `analisis_lector.ipynb` frente al enunciado: conexión a la base, KPIs, gráficas, tablas y resumen
+- [ ] 2. Rotular los 3 indicadores como **KPI** (sin objetivos inventados) y confirmar con el profesor si espera objetivos ⚑
+- [ ] 3. Contraseña pedida con `getpass`, sin secretos en celdas ni en las salidas ⚑
+- [ ] 4. Cuaderno **ejecutado y con las salidas guardadas** (para que se pueda leer sin ejecutarlo) ⚑
+- [ ] 5. Decidir si el profesor lo **lee** o lo **ejecuta**. Si lo ejecuta: Jupyter en Docker + ngrok con login de Google (Fase 2 y 3)
+- [ ] 6. Pedir al profesor su correo de Google (solo si hace falta el acceso en vivo)
+- [ ] 7. Plan B: PDF del dashboard (`metabase/dashboard-observatorio-sismico.pdf`) e informes para estudiar
+- [ ] 8. Si se deja el PC encendido el jueves: sin suspensión, laboratorio activo (mirar el contador de tiempo), túnel abierto, contenedores en marcha
+- [ ] 9. Repasar `defensa-practica.md`
+
+## Ampliación opcional · MCP con un agente (idea del profesor, 01/12; NO obligatorio)
+- [ ] MCP **de Metabase** primero: crea preguntas, modelos y dashboards sin tocar la base real (`lector` sigue siendo de solo lectura). Comprobar en la documentación oficial que la versión 0.65 lo incluye y activar las funciones de IA
+- [ ] MCP de PostgreSQL solo en modo solo lectura. Si hay que crear vistas reales: usuario aparte con `CREATE` solo en un esquema propio, nunca sobre `evento_actual` (propuesta sin probar)
+- [ ] Ojo: el login de Google de ngrok probablemente bloquea al cliente MCP (OAuth). Sin probar
+
 ## Fase 5 · Pruebas de seguridad y documentación
 - [ ] El 5432 no responde desde fuera (ni en el PC ni en AWS)
 - [ ] README: esquema, decisiones, pasos del bastión en orden y evidencias ⚑
@@ -68,6 +85,10 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · `[-]` descartado ·
 ---
 
 ## Dudas abiertas
+- ¿Espera el profesor **objetivos** para los KPIs o basta con indicadores? (el enunciado, tal como lo tengo, no lo dice)
+- ¿Va a **ejecutar** el cuaderno el jueves o solo a leerlo? Si lo ejecuta, Colab no ve el túnel (`localhost:5433`) y habría que montar Jupyter + ngrok.
+- ¿Para qué quiere el profesor el ordenador encendido el jueves? (por confirmar)
+- Duración de la sesión del laboratorio de AWS Academy (mirar el contador). Si se agota, el túnel se corta y la IP cambia.
 - ¿Una EC2 (opción A, hecha) o dos (bastión público + base de datos privada)? Preguntar al profesor si exige dos. Coste/permiso de NAT por comprobar.
 - Cifrado de la copia: se hizo asimétrico (par GPG en el bastión). ¿Es lo que el profesor espera? (Daniel cree que sí).
 - ¿El plan gratuito de ngrok permite una sola URL para panel, API y Jupyter?

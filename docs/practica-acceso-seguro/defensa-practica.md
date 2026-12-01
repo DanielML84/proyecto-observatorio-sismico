@@ -83,3 +83,16 @@ El periodo «en vivo» es corto (hasta el 22/11 según el dashboard; por confirm
 
 **25. ¿Dónde está guardado el dashboard?**
 En el volumen de la base propia de Metabase en mi PC, no en Git. Por eso guardé una exportación en PDF en la carpeta `metabase/`. Para usarlo hacen falta PC, túnel y laboratorio encendidos.
+
+## Cuaderno y MCP (sesión 6)
+**26. ¿Qué muestra tu cuaderno y cómo se conecta a la base?**
+Se conecta a PostgreSQL como `lector` (solo lectura) por el túnel SSH y muestra un cuadro de mando con indicadores, gráficas (serie diaria, top 10 de países, histograma) y tablas (los 10 mayores y un resumen de calidad del dato). La contraseña se pide con `getpass`, no está escrita en el código.
+
+**27. ¿Qué es un MCP y para qué sirve aquí?**
+Es un conector que permite a un agente de IA usar una herramienta con órdenes en lenguaje natural. Aquí serviría para pedirle que cree preguntas, modelos o dashboards. No lo he implantado todavía: es una ampliación.
+
+**28. ¿Por qué no le darías a un agente permisos de escritura sobre la base real?**
+Porque rompe el mínimo privilegio: hoy `lector` no puede escribir ni borrar. Con el MCP de Metabase el agente crea modelos y dashboards en la base propia de Metabase, sin tocar la base de datos analizada. Si hicieran falta vistas de PostgreSQL, usaría un usuario aparte con permiso solo en un esquema propio (propuesta sin probar).
+
+**29. ¿Por qué hablas de KPIs sin objetivos?**
+Son indicadores clave del periodo (mediana diaria, mayor terremoto, M≥5 por día), pero no he inventado metas porque no tengo un criterio que las justifique. Si hace falta fijar objetivos, necesito que se definan con una referencia.

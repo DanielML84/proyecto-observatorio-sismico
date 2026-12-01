@@ -5,6 +5,43 @@ Formato: qué se hizo · decisiones · problemas y solución · commits · dudas
 
 ---
 
+## Sesión 6 · Martes 01/12/2026 · Requisitos de la entrega del jueves y MCP
+
+### Qué se hizo
+1. Se envió a Daniel, para estudiar, `informe-estudio-practica-metabase.pdf` e `informe-practica-acceso-seguro.pdf` (escritos antes de montar Metabase) y el PDF del dashboard.
+2. **Apartado nuevo del profesor:** entregar un cuaderno Colab/Jupyter que se conecte a la base del proyecto y muestre un cuadro de mandos con KPIs, gráficas y resumen de datos (tablas, etc.). **La entrega es el jueves 03/12/2026.**
+3. Comparado con `analisis_lector.ipynb`: conexión (sí, por el túnel con `lector`), gráficas (sí), tablas y resumen (sí) y KPIs (3 indicadores, sin objetivos por decisión de Daniel del 28/11). Pendiente revisar el cuaderno celda por celda.
+4. El profesor pidió **dejar el ordenador encendido el jueves**. Daniel recuerda que lo único que debe entregar es el cuaderno para que el profesor lo lea; el motivo de dejar el PC encendido está por confirmar.
+5. **Idea del profesor (ampliación, no obligatoria):** conectar un MCP a un agente para pedirle que manipule cosas (crear vistas, etc.). Consultada la documentación: Metabase incluye un servidor MCP integrado con OAuth 2.0 y funciones de IA activables; hay varios MCP de PostgreSQL con modo de solo lectura.
+
+### Decisiones
+- **El jueves es lo prioritario**; el MCP queda como ampliación, empezando por el de Metabase.
+- No dar permisos de escritura a un agente sobre la base real: `lector` sigue siendo de solo lectura. Si hay que crear vistas de PostgreSQL: usuario aparte con permiso solo sobre un esquema propio (propuesta sin probar).
+- Los 3 indicadores se rotularán como KPI, sin objetivos inventados, hasta que el profesor diga lo contrario.
+
+### Problemas y solución
+| Problema | Solución |
+|---|---|
+| Malentendí «actualiza los datos»: lo interpreté como reactivar la captura en vivo, y Daniel levantó el proyecto sin necesidad | Era actualizar la documentación. Parar con `docker compose stop` (sin `-v`) |
+
+### Dudas abiertas (no lo sé)
+- ¿Espera el profesor objetivos para los KPIs?
+- ¿Va a ejecutar el cuaderno o solo a leerlo? Colab no vería el túnel `localhost:5433`.
+- ¿Para qué quiere el PC encendido el jueves?
+- Duración de la sesión del laboratorio de AWS Academy.
+- Si la versión 0.65 de Metabase incluye el MCP con escritura: lo afirma un README de terceros, falta comprobarlo en la documentación oficial.
+- Si el login de Google de ngrok bloquea al cliente MCP: sin probar.
+
+### Commits
+- Ninguno pendiente de ayer (`git status` limpio). Pendientes de hoy: `bitacora.md`, `roadmap.md`, `memoria-practica.md` y `defensa-practica.md`.
+  Mensaje sugerido: `Práctica acceso seguro: requisitos de la entrega del jueves y plan del MCP`.
+
+### Siguiente paso
+- Revisar `analisis_lector.ipynb` frente al enunciado (Fase 7), dejarlo ejecutado y sin secretos, y preparar el plan B.
+- Pedir al profesor: si ejecuta o lee, si espera objetivos en los KPIs y, solo si hace falta acceso en vivo, su correo de Google.
+
+---
+
 ## Sesión 5 · Lunes 30/11/2026 (tarde-noche) · Metabase local y dashboard terminado
 
 ### Qué se hizo
