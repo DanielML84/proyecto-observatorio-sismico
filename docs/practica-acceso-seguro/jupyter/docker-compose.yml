@@ -1,0 +1,41 @@
+# Jupyter para enseñar el cuaderno del cuadro de mando (usuario de solo lectura, sin base de datos propia)
+services:
+  jupyter:
+    # Construye la imagen con el Dockerfile de esta carpeta
+    build: .
+    # Nombre fijo del contenedor para encontrarlo fácil
+    container_name: jupyter-observatorio
+    ports:
+      # Puerto 8888 publicado SOLO en este PC (127.0.0.1): hacia fuera solo se saldrá por ngrok, con login
+      - "127.0.0.1:8888:8888"
+    environment:
+      # Contraseña (token) de Jupyter: viene del archivo .env, que NO se sube a Git
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN}
+      # Desde dentro de Docker, el PC (donde está el túnel SSH) se alcanza con este nombre
+      DB_HOST: host.docker.internal
+      # Puerto local del túnel SSH
+      DB_PORT: "5433"
+    volumes:
+      # La carpeta "cuaderno" de este PC aparece dentro de Jupyter como la carpeta "work"
+      - ./cuaderno:/home/jovyan/work
+
+  # Túnel público con login de Google delante de Jupyter (solo se enciende con: --profile ngrok)
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: ngrok-jupyter
+    # Solo se arranca si pides el perfil "ngrok" (así no choca con otros túneles por error)
+    profiles: ["ngrok"]
+    # Necesita que Jupyter esté en marcha
+    depends_on:
+      - jupyter
+    environment:
+      # Credencial de tu cuenta de ngrok: viene del archivo .env, que NO se sube a Git
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
+    # Expone Jupyter (nombre de servicio "jupyter", puerto 8888) en tu dirección fija, con la política de login
+    command: http jupyter:8888 --url=https://unbolted-decorated-heaving.ngrok-free.dev --traffic-policy-file /etc/ngrok/policy.yml
+    volumes:
+      # La política con los correos (policy.yml, fuera de Git) entra en el contenedor solo en lectura
+      - ./policy.yml:/etc/ngrok/policy.yml:ro
+    ports:
+      # Panel de ngrok solo en este PC; puerto 4041 para no chocar con el 4040 del túnel antiguo
+      - "127.0.0.1:4041:4040"

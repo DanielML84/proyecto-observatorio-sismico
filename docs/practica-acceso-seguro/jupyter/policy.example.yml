@@ -1,0 +1,15 @@
+# Política de tráfico de ngrok: login con Google + lista de correos permitidos.
+# Copia este archivo como policy.yml y pon los correos reales. policy.yml NO se sube a Git.
+on_http_request:
+  # 1) Pide al visitante que inicie sesión con Google (aplicación gestionada por ngrok)
+  - actions:
+      - type: oauth
+        config:
+          provider: google
+  # 2) Si el correo con el que ha entrado NO está en la lista, se deniega el acceso
+  - expressions:
+      - "actions.ngrok.oauth.identity.email != 'correo-uno@ejemplo.com' && actions.ngrok.oauth.identity.email != 'correo-del-profesor@ejemplo.com'"
+    actions:
+      - type: deny
+        config:
+          status_code: 403
