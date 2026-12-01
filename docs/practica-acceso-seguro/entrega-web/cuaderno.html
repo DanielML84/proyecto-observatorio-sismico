@@ -7805,7 +7805,7 @@ a.anchor-link {
 <h1 id="Observatorio-s%C3%ADsmico-%C2%B7-cuadro-de-mando-por-el-t%C3%BAnel-SSH-(usuario-lector)">Observatorio sísmico · cuadro de mando por el túnel SSH (usuario <code>lector</code>)<a class="anchor-link" href="#Observatorio-s%C3%ADsmico-%C2%B7-cuadro-de-mando-por-el-t%C3%BAnel-SSH-(usuario-lector)">¶</a></h1><p>Cuadro de mando <strong>descriptivo</strong> con 3 <strong>KPIs</strong> (indicadores clave), gráficas y tablas: representa los datos que ya tenemos y los compara con 2025. No hay objetivos ni semáforos:
 un observatorio no puede «decidir» cuántos terremotos debe haber. El contexto de cada número es <strong>2025</strong> (sesión 10: «un número sin contexto no significa nada»).</p>
 <p><strong>Entrega:</strong> cuaderno <strong>ejecutado el 28/11/2026 con las salidas guardadas</strong>, para leerlo sin ejecutarlo (los datos en vivo llegan hasta el 23/11). Para ejecutarlo de nuevo hacen falta el túnel abierto y la contraseña de <code>lector</code>, que se pide al ejecutar y no se guarda en el cuaderno.</p>
-<p><strong>Requisitos:</strong> el túnel abierto (<code>ssh -i ~/.ssh/bastion-observatorio -L 5433:127.0.0.1:5432 ec2-user@&lt;IP&gt; -N</code>).
+<p><strong>Requisitos:</strong> el túnel abierto (<code>ssh -i &lt;clave&gt; -L 5433:127.0.0.1:5432 &lt;usuario&gt;@&lt;IP-del-bastion&gt; -N</code>).
 La conexión usa el usuario de <strong>solo lectura</strong>: este cuaderno no puede modificar la base.</p>
 </div>
 </div>

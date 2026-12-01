@@ -5,6 +5,52 @@ Formato: qué se hizo · decisiones · problemas y solución · commits · dudas
 
 ---
 
+## Sesión 7 · Martes 01/12/2026 (tarde-noche) · Entrega web pública, Jupyter con ngrok y requisitos
+
+### Qué se hizo
+1. **Jupyter en Docker + ngrok** (carpeta `jupyter/`): `docker-compose.yml` comentado, `policy.example.yml` (plantilla), `policy.yml` real (fuera de Git), `.env.example`, `.gitignore`. ngrok en contenedor con dominio fijo y *Traffic Policy* (login de Google + lista de correos permitidos). Probado desde PC y móvil: el correo no autorizado recibe 403; con el correo de la lista entra y pide el token de Jupyter.
+2. **Recopilatorio** `requisitos-profesor.md` (qué ha dicho el profesor, qué no, qué hemos decidido nosotros).
+3. **Información de segunda mano** (un compañero habló con el profesor): quiere ver el dashboard completo, con la técnica que sea (HTML en Netlify, Streamlit…); no hace falta dejar nada encendido el jueves. El compañero entrega un HTML en Netlify y el cuaderno exportado a HTML. **No es información directa del profesor.** Daniel dice además que el profesor aceptó KPIs sin objetivos y la comparación con 2025 (también de palabra).
+4. **Sesiones 10 y 11 del profesor** leídas en su web: cuadrícula con fila de KPIs, 2 gráficos y tabla; 5-7 visualizaciones; paleta de 3-5 colores; valores escritos sobre las barras; «un número sin contexto no significa nada»; la sesión 11 pide objetivo o umbral en cada KPI (el profesor dijo de palabra que no hace falta).
+5. **Entrega web pública** en Netlify (proyecto `unrivaled-chaja-08c584`, sitio público): `entrega-web/index.html` (dashboard Plotly interactivo, ~4,8 MB) y `entrega-web/cuaderno.html` (cuaderno exportado con salidas). Verificado por Daniel en incógnito.
+6. **Rediseño del dashboard** tras revisar las capturas: título centrado y grande, letra mayor, valores sobre las barras del histograma y del top 10 (con el tramo 8,0 a cero), columna «Tipo» eliminada (los 10 mayores son todos `mww`, comprobado con un `assert` y anotado en el subtítulo), tabla y pie ajustados. Se probó a 1500 y 1920 px de ancho.
+7. **Seguridad del cuaderno público:** se quitó el nombre real de la clave SSH y el usuario del comando del túnel (ahora `<clave>`, `<usuario>`, `<IP-del-bastion>`). La IP real nunca llegó a publicarse (ya era `<IP>`).
+8. Redesplegado en el mismo proyecto de Netlify (la dirección no cambia).
+
+### Decisiones
+- Entrega **por capas**: web pública (lo seguro) + cuaderno HTML + enlace en directo (Jupyter + ngrok) solo si el profesor lo pide.
+- Un deploy de Netlify sustituye todo el sitio: se sube siempre la carpeta `entrega-web` completa.
+- Las copias antiguas (`index_anterior_copia.html`, `cuaderno_anterior_copia.html`) quedan **fuera** de `entrega-web` y **no se suben ni se commitean** (la del cuaderno contiene el nombre de la clave).
+- No se cambia el plan acordado por iniciativa propia; lo extra se propone como opcional.
+
+### Problemas y solución
+| Problema | Solución |
+|---|---|
+| Los logs del contenedor ngrok salen vacíos | No es un error: ngrok no escribe en la salida de Docker. Se comprueba abriendo el enlace |
+| 403 al entrar por ngrok | El correo de Google usado no estaba en la lista. Se añadió en `policy.yml` y se reinició el contenedor |
+| Netlify: «This site is private» tras subir | Pulsar **Make public** |
+| `device_commit_files` rechazaba la ruta | Copiar antes el archivo a `/mnt/user-data/outputs/` |
+| Gráfica Plotly con datos codificados (`bdata`) dio error de tipo | Decodificar con base64 + numpy antes de editar |
+| En la página a 1500 px la tabla se partía y el pie se montaba sobre el eje | Tabla más ancha con letra menor y pie más abajo; comprobado con capturas |
+
+### Dudas abiertas (no lo sé)
+- **Mediana en vivo 23 frente a 43 en 2025.** Daniel comprobó la cuenta del catálogo FDSN para el mismo periodo (31/10-22/11, M≥4): salió «setecientos y pico» (cifra exacta sin anotar) frente a **495** en nuestra base. Si es así, nuestra base tiene aproximadamente entre el 62 % y el 71 % de los eventos del catálogo en ese periodo, mucho más que el ~11 % que medimos el 31/10. **Explicación más probable (dicha por Daniel, no medida):** el sistema solo estuvo encendido durante un periodo antes de la entrega, a ratos cada día, y luego se paró; el feed solo trae las últimas 24 h, así que lo que ocurre con el sistema apagado no se captura. Pendiente: anotar la cifra exacta y comparar día a día para confirmarlo.
+- Una parte de la diferencia con 2025 podría ser un artefacto de captura incompleta. Con 700-800 eventos serían unos 30-35 por día frente a 43 (cálculo aproximado mío), no 23.
+- ¿Basta con la página pública o el profesor quiere el enlace en directo? (de segunda mano: basta la página)
+- Correo de Google del profesor (solo si pide el enlace en directo).
+- Duración de la sesión del laboratorio de AWS Academy.
+
+### Commits
+- Pendiente (lo hace Daniel). Incluir `entrega-web/`, `jupyter/` (sin `.env` ni `policy.yml`), `requisitos-profesor.md`, `analisis_lector_entrega.ipynb` y los cuatro documentos actualizados. Fuera: `.env`, `policy.yml`, `*_anterior_copia.html`.
+  Mensaje: `Práctica acceso seguro: entrega web (dashboard + cuaderno), Jupyter con ngrok y requisitos del profesor`.
+
+### Siguiente paso
+- Anotar la cifra exacta del catálogo y decidir con Daniel cómo contarlo en la defensa (limitación de los datos en vivo).
+- Estudiar las gráficas una a una (Top 10 países, histograma, tabla de los 10 mayores).
+- Jueves: si piden el enlace en directo, arrancar `docker compose --profile ngrok up -d`; al terminar, `docker compose stop`, cambiar `JUPYTER_TOKEN` y Stop (no Terminate) de la EC2.
+
+---
+
 ## Sesión 6 · Martes 01/12/2026 · Requisitos de la entrega del jueves y MCP
 
 ### Qué se hizo

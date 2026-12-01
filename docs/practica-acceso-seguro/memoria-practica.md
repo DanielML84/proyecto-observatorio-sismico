@@ -33,8 +33,17 @@ Cada decisión indica de dónde sale: clase del profesor, decisión mía o prueb
 | 24 | MCP con un agente: ampliación opcional, empezando por el de Metabase | El profesor lo planteó como ampliación; el de Metabase no obliga a dar escritura sobre la base real | Profesor y decisión mía (01/12) |
 | 25 | No dar escritura a un agente sobre la base real; si hacen falta vistas, usuario aparte con permisos solo en un esquema propio | Mantener el mínimo privilegio de `lector` | Decisión mía (01/12), propuesta sin probar |
 | 26 | Rotular los 3 indicadores como KPI sin objetivos inventados | El profesor usa la palabra KPI; no sabemos si exige objetivos | Decisión mía (01/12), por confirmar |
+| 27 | Entrega por capas: página web pública + cuaderno HTML + enlace en directo opcional | No hay enunciado; así cubre «lo ve» y «lo ejecuta» | Decisión mía con Daniel (01/12) |
+| 28 | Publicar el dashboard como HTML Plotly interactivo en Netlify | Un compañero lo hizo así y de segunda mano el profesor acepta cualquier técnica; el HTML se puede manipular (zoom, hover) | Información de segunda mano (01/12) |
+| 29 | Jupyter y ngrok en contenedores, con login de Google y lista de correos (`policy.yml` fuera de Git, plantilla en Git) | Pedido del 26/11 y evita exponer nada sin login; los secretos no entran en el repositorio | Clase 26/11 y decisión mía (01/12) |
+| 30 | Diseño del dashboard según las sesiones 10 y 11 (cuadrícula, pocos gráficos, valores sobre las barras, un solo azul) | Es el criterio de la propia asignatura | Sesiones 10 y 11 del profesor |
+| 31 | Quitar la columna «Tipo» de la tabla de los 10 mayores | Los 10 son `mww` (comprobado), una columna sin variación no informa; queda en el subtítulo | Decisión mía a petición de Daniel (01/12) |
+| 32 | No publicar el nombre real de la clave SSH ni el usuario en el cuaderno | Reduce pistas para un atacante; el profesor no los necesita | Decisión de Daniel (01/12) |
+| 33 | Subir siempre la carpeta `entrega-web` completa al mismo proyecto de Netlify | Cada deploy sustituye el sitio entero; así la URL no cambia | Comprobado (01/12) |
 
 ## Pendiente de decidir o comprobar (no lo sé)
+- Cifra exacta del catálogo FDSN para 31/10-22/11 (M≥4) y qué parte de la diferencia con 2025 es captura incompleta (hoy: «setecientos y pico» frente a 495).
+- Si al profesor le basta la página pública o quiere el enlace en directo, y su correo de Google.
 - Si el plan gratuito de ngrok permite login de Google y si la URL se mantiene entre arranques del lab.
 - Si Metabase enlaza CSVs en la versión que usemos (no probado).
 - Última fecha real de los datos en vivo (22/11 o 23/11) y si `event_time` está en UTC.

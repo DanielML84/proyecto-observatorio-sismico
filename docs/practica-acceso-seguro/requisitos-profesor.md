@@ -2,7 +2,7 @@
 
 **Aviso importante:** no existe enunciado escrito. Todo lo de abajo es lo que Daniel ha ido contando que dijo el profesor
 (en clase o en la plataforma). Son palabras de Daniel, no del profesor, salvo donde se cita el título exacto del apartado de entrega.
-Última revisión: martes 01/12/2026.
+Última revisión: martes 01/12/2026 (noche).
 
 Leyenda: 🟢 lo dijo el profesor (según Daniel) · 🔵 decisión nuestra · ❓ no lo sé
 
@@ -24,6 +24,12 @@ Leyenda: 🟢 lo dijo el profesor (según Daniel) · 🔵 decisión nuestra · �
 | 01/12 | Se podría conectar un **MCP con un agente** para pedirle que manipule cosas (crear vistas, etc.). Daniel: es **ampliación**, lo del jueves es lo seguro | 🟢 |
 | 01/12 | Ha habilitado un **sitio para poner el enlace**, que estará activo el jueves | 🟢 |
 | 01/12 | Daniel le ha escrito pidiéndole el correo de Google con el que entrará (**sin respuesta aún**) | ❓ |
+| 01/12 (de segunda mano, vía un compañero) | El profesor quiere **ver el dashboard completo**, con la técnica que sea (HTML en Netlify, Streamlit…), y **no hace falta dejar nada encendido el jueves**. Es lo que cuenta el compañero, **no lo ha confirmado el profesor a Daniel** | 🔵 |
+| 01/12 (según Daniel) | KPIs sin objetivos: «no pasa nada»; la comparación con 2025 está bien | 🟢 |
+
+## 1b. Lo que hemos hecho en consecuencia (01/12)
+- Entrega por capas: **página web pública** (dashboard interactivo + cuaderno exportado, en Netlify) y, como respaldo, **enlace en directo** (Jupyter + ngrok + login de Google) que solo hace falta si el profesor lo pide.
+- Dashboard rediseñado siguiendo las sesiones 10 y 11 de la asignatura (cuadrícula, pocos gráficos, valores sobre las barras, un solo azul).
 
 ## 2. Cómo lo ha entendido Daniel (interpretación suya, no confirmada)
 
@@ -40,6 +46,7 @@ Leyenda: 🟢 lo dijo el profesor (según Daniel) · 🔵 decisión nuestra · �
 | ¿Cifrado asimétrico es lo esperado? | GPG asimétrico | ❓ |
 | ¿Ejecuta o solo lee? | Plan doble: enlace en directo (Jupyter + ngrok + Google) y plan B (PDF + cuaderno con salidas guardadas) | Bajo: cubre las dos |
 | «Puerta única» con panel + API + Jupyter | Solo está Jupyter detrás de ngrok. Panel y API en contenedor: **no hecho** | ❓ No sé si lo espera el jueves |
+| ¿Basta la página pública? | Es lo que cuenta un compañero (de segunda mano) | ❓ Sin confirmar por el profesor |
 | ¿Metabase visible para el profesor? | Hecho en local + PDF del dashboard. Detrás de ngrok: pendiente | ❓ El plan gratuito de ngrok tiene una sola dirección |
 | Criterios de nota | Ninguno publicado | ❓ |
 
@@ -51,6 +58,7 @@ Leyenda: 🟢 lo dijo el profesor (según Daniel) · 🔵 decisión nuestra · �
 | Cuaderno visible por enlace (Jupyter en Docker + ngrok + login de Google + token) | ✅ Probado desde otro dispositivo. Falta añadir el correo del profesor |
 | Plan B (PDF del dashboard + cuaderno con salidas) | ✅ Existe |
 | Metabase local + dashboard | ✅ Hecho (solo visible en el PC de Daniel) |
+| Página web pública (dashboard + cuaderno HTML) en Netlify | ✅ Publicada y verificada en incógnito |
 | MCP con agente | ⬜ Opcional, no empezado |
 
 ## 5. Preguntas que solo el profesor puede contestar (en orden de importancia)
@@ -64,6 +72,6 @@ Leyenda: 🟢 lo dijo el profesor (según Daniel) · 🔵 decisión nuestra · �
 ## 6. Datos que conviene tener claros antes de la defensa
 
 - Periodo en vivo con días completos: 31/10 → 22/11/2026 (el 23/11 está incompleto y se excluye).
-- Mediana diaria M≥4: **23** en vivo frente a **43** en 2025. **No sé la causa.**
+- Mediana diaria M≥4: **23** en vivo frente a **43** en 2025. **No sé la causa.** El catálogo FDSN da «setecientos y pico» eventos para el periodo frente a 495 en nuestra base: parte parece captura incompleta (cifra exacta pendiente).
 - El **78 %** de los terremotos de 2025 no tiene país asignado (la mayoría ocurre en el mar).
 - Base real: 23.772 eventos; 18.830 con M≥4 sin datos de prueba.

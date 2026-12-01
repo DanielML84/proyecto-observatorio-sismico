@@ -96,3 +96,31 @@ Porque rompe el mínimo privilegio: hoy `lector` no puede escribir ni borrar. Co
 
 **29. ¿Por qué hablas de KPIs sin objetivos?**
 Son indicadores clave del periodo (mediana diaria, mayor terremoto, M≥5 por día), pero no he inventado metas porque no tengo un criterio que las justifique. Si hace falta fijar objetivos, necesito que se definan con una referencia.
+
+## Entrega web y datos (sesión 7)
+**30. ¿Cómo has entregado el cuadro de mando y por qué así?**
+Como una página web pública (Netlify) con el dashboard interactivo y otra con el cuaderno exportado a HTML. Además dejé preparado un enlace en directo (Jupyter + ngrok con login de Google) por si lo piden. Así cubro que lo vea sin instalar nada y que pueda comprobar cómo se conecta a la base.
+
+**31. ¿Cómo protegiste el acceso en directo?**
+ngrok va en un contenedor con una política que exige login de Google y solo deja pasar a los correos de una lista (otro correo recibe 403); además Jupyter pide un token. El archivo con los correos y el token no están en Git.
+
+**32. ¿Por qué quitaste el nombre de la clave SSH del cuaderno público?**
+La página es pública. Sin la clave privada no se entra, pero el nombre de la clave y el usuario dan pistas que el profesor no necesita para evaluar. Lo dejé genérico (`<clave>`, `<usuario>`).
+
+**33. ¿Por qué mediana y no media para el KPI diario?**
+La mediana no se distorsiona con días raros (un día con una réplica grande). Pero el resultado 23 frente a 43 depende de que nuestros datos en vivo estén completos, y eso tiene una limitación (ver pregunta 34).
+
+**34. En vivo tienes 23 al día y en 2025 había 43. ¿Es real?**
+Con cuidado: no lo sé del todo. Comparé nuestra base con el catálogo oficial de USGS para el mismo periodo y salen unos «setecientos y pico» eventos frente a 495 en la base, así que una parte importante parece captura incompleta, no menos terremotos. Con esa cifra la diferencia con 2025 sería menor (unos 30-35 al día, cálculo aproximado). La explicación más probable es que el sistema no estuvo encendido las 24 h: lo tuve en marcha a ratos cada día antes de la entrega, y el feed en vivo solo ofrece las últimas 24 horas. No lo he medido día a día. (Completar con la cifra exacta.)
+
+**35. ¿Qué es «comparar con el catálogo»?**
+USGS tiene dos fuentes: el feed en vivo (rápido, a veces incompleto) y el catálogo revisado (el histórico de 2025 sale de ahí). Contar los eventos del catálogo para mis fechas y compararlos con mi base me dice cuánto me falta.
+
+**36. ¿Por qué los días sin terremotos cuentan como cero?**
+Si solo contara los días con eventos, la media saldría inflada. Con M≥4 es raro que no haya ninguno, pero el cálculo debe incluirlos.
+
+**37. ¿Por qué no hay columna «Tipo» en la tabla de los 10 mayores?**
+Porque los 10 son de tipo `mww` (magnitud de momento): una columna igual en todas las filas no informa. Lo dejé escrito en el subtítulo de la tabla.
+
+**38. ¿Por qué hay solo tres KPI y sin objetivos?**
+Son indicadores descriptivos del periodo. La sesión 11 recomienda objetivo o umbral; según tengo entendido, el profesor dijo de palabra que no hacía falta, pero no lo tengo por escrito. No he inventado metas sin una referencia que las justifique.

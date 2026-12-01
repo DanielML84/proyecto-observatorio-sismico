@@ -62,15 +62,22 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · `[-]` descartado ·
 
 ## Fase 7 · Entrega del jueves 03/12 (el cuaderno) — PRIORIDAD
 Apartado nuevo del profesor (01/12): *entregar un cuaderno Colab/Jupyter que se conecte a la base de datos del proyecto y muestre un cuadro de mandos con KPIs, gráficas y resumen de datos (tablas, etc.)*. Lo del jueves es seguro. El profesor pidió dejar el ordenador encendido ese día (motivo por confirmar).
-- [ ] 1. Revisar `analisis_lector.ipynb` frente al enunciado: conexión a la base, KPIs, gráficas, tablas y resumen
-- [ ] 2. Rotular los 3 indicadores como **KPI** (sin objetivos inventados) y confirmar con el profesor si espera objetivos ⚑
-- [ ] 3. Contraseña pedida con `getpass`, sin secretos en celdas ni en las salidas ⚑
-- [ ] 4. Cuaderno **ejecutado y con las salidas guardadas** (para que se pueda leer sin ejecutarlo) ⚑
-- [ ] 5. Decidir si el profesor lo **lee** o lo **ejecuta**. Si lo ejecuta: Jupyter en Docker + ngrok con login de Google (Fase 2 y 3)
+- [x] 1. Revisar `analisis_lector.ipynb` frente al enunciado: conexión a la base, KPIs, gráficas, tablas y resumen
+- [~] 2. Rotular los 3 indicadores como **KPI** (sin objetivos inventados). Según Daniel, el profesor dijo de palabra que no pasa nada sin objetivos (sin confirmar por escrito) ⚑
+- [x] 3. Contraseña pedida con `getpass`, sin secretos en celdas ni en las salidas ⚑
+- [x] 4. Cuaderno **ejecutado y con las salidas guardadas** (`analisis_lector_entrega.ipynb`, 25 celdas) (para que se pueda leer sin ejecutarlo) ⚑
+- [x] 5. Decidido: entrega por capas (web pública + cuaderno HTML + enlace en directo opcional). Antes: decidir si el profesor lo **lee** o lo **ejecuta**. Si lo ejecuta: Jupyter en Docker + ngrok con login de Google (Fase 2 y 3)
 - [ ] 6. Pedir al profesor su correo de Google (solo si hace falta el acceso en vivo)
-- [ ] 7. Plan B: PDF del dashboard (`metabase/dashboard-observatorio-sismico.pdf`) e informes para estudiar
+- [x] 7. Plan B: PDF del dashboard (`metabase/dashboard-observatorio-sismico.pdf`) e informes para estudiar
 - [ ] 8. Si se deja el PC encendido el jueves: sin suspensión, laboratorio activo (mirar el contador de tiempo), túnel abierto, contenedores en marcha
 - [ ] 9. Repasar `defensa-practica.md`
+- [x] 10. Jupyter en Docker + ngrok con login de Google (carpeta `jupyter/`), probado en PC y móvil ⚑
+- [x] 11. Entrega web pública en Netlify: `entrega-web/index.html` (dashboard) y `cuaderno.html` (cuaderno con salidas), verificada en incógnito ⚑
+- [x] 12. Dashboard rediseñado (título, letra, valores sobre las barras, sin columna «Tipo») y redesplegado en la misma dirección
+- [x] 13. Quitado el nombre de la clave SSH del cuaderno público
+- [ ] 14. Comparar nuestros eventos con el catálogo FDSN día a día (catálogo «setecientos y pico» frente a 495 en la base; anotar la cifra exacta) y decidir cómo explicarlo
+- [ ] 15. Si el profesor pide el enlace en directo: añadir su correo a `policy.yml` y reiniciar ngrok
+- [ ] 16. Tras la entrega: cambiar `JUPYTER_TOKEN`, `docker compose stop` (nunca `down -v`), Stop de la EC2
 
 ## Ampliación opcional · MCP con un agente (idea del profesor, 01/12; NO obligatorio)
 - [ ] MCP **de Metabase** primero: crea preguntas, modelos y dashboards sin tocar la base real (`lector` sigue siendo de solo lectura). Comprobar en la documentación oficial que la versión 0.65 lo incluye y activar las funciones de IA
@@ -93,8 +100,8 @@ Apartado nuevo del profesor (01/12): *entregar un cuaderno Colab/Jupyter que se 
 - Cifrado de la copia: se hizo asimétrico (par GPG en el bastión). ¿Es lo que el profesor espera? (Daniel cree que sí).
 - ¿El plan gratuito de ngrok permite una sola URL para panel, API y Jupyter?
 - Límite de instancias a la vez (apartado Amazon EC2 del Readme, sin leer).
-- Mediana diaria en vivo 23 frente a 43 en 2025: ¿actividad real, huecos de ingesta o límite del feed? Comparar un mismo día con la descarga mensual de USGS.
+- Mediana diaria en vivo 23 frente a 43 en 2025: el catálogo FDSN da «setecientos y pico» eventos para el periodo frente a 495 en nuestra base (01/12), así que parte de la diferencia parece captura incompleta. Causa exacta: no lo sé. Falta la cifra exacta y la comparación día a día.
 - ¿Enlaza Metabase CSVs en nuestra versión? (el túnel con `host.docker.internal` ya está comprobado)
-- La última fecha real de los datos en vivo: el dashboard dice 22/11 y otras notas decían 23/11. Comprobar en la base.
+- ~~La última fecha real de los datos en vivo~~ Resuelto: el último día completo es el 22/11; el 23/11 está incompleto y se excluye.
 - ¿Es UTC la hora de `event_time`? No verificado en la base.
 - ¿Cómo se pasa a Colab? (la IP de Colab cambia; haría falta el túnel SSH desde el cuaderno; sin probar).
