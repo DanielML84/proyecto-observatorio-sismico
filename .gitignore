@@ -22,3 +22,7 @@ Thumbs.db
 
 # --- Claude Code: permisos locales de cada usuario (no se comparten) ---
 .claude/settings.local.json
+
+# --- Jupyter: copias automáticas y copias antiguas de trabajo (contienen versiones previas) ---
+.ipynb_checkpoints/
+*_anterior_copia.html

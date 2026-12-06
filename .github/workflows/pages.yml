@@ -1,0 +1,39 @@
+# Publica la carpeta entrega-web (cuadro de mando y cuaderno) en GitHub Pages.
+# Se ejecuta solo cuando cambia esa carpeta en la rama main, o a mano desde la pestaña Actions.
+name: Publicar cuadro de mando en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/practica-acceso-seguro/entrega-web/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:          # permite lanzarlo a mano
+
+# Permisos mínimos que necesita GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Un solo despliegue a la vez
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+      - name: Empaquetar la carpeta entrega-web
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs/practica-acceso-seguro/entrega-web
+      - name: Publicar en GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@v4

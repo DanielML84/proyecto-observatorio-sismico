@@ -3,6 +3,41 @@
 Proyecto de Sistemas de Big Data · Curso de especialización en IA y Big Data · CPIFP Alan Turing (Málaga).
 Autor: **Daniel Meléndez Loreto**. Trabajo individual.
 
+<!-- resumen-publico -->
+## Resumen
+
+Sistema de datos de extremo a extremo sobre **actividad sísmica mundial**: recoge los terremotos del feed de USGS cada 60 segundos, los valida y guarda en PostgreSQL, los sirve con una API y los muestra en un panel web. Se compara siempre con un año completo de referencia (2025: 18.302 terremotos de magnitud 4 o más). Además incluye un **cuadro de mando analítico** con filtros interactivos y un mapa de epicentros, conectado a la base por un acceso seguro de solo lectura.
+
+| Qué | Dónde |
+|---|---|
+| Cuadro de mando interactivo (filtros y mapa) | https://unrivaled-chaja-08c584.netlify.app/ |
+| Cuaderno ejecutado (para leer) | https://unrivaled-chaja-08c584.netlify.app/cuaderno.html |
+| Cuaderno `.ipynb` (para descargar) | https://unrivaled-chaja-08c584.netlify.app/analisis_lector_entrega.ipynb |
+| Panel web con datos reales (Angular) | https://adorable-zabaione-a69bde.netlify.app/ |
+| Vídeo de 5 minutos (YouTube) | https://youtu.be/FvaT1kmd_wQ |
+| Memoria técnica | [`docs/memoria.md`](docs/memoria.md) |
+
+> **Estado:** las páginas publicadas son una **copia del 06/12/2026**. El sistema en vivo (base de datos, API y túnel) no está encendido de forma permanente, así que la API pública solo responde cuando el autor lo activa.
+
+![Cuadro de mando interactivo](docs/practica-acceso-seguro/imagenes/cuadro-de-mando.png)
+
+![Mapa de epicentros del periodo en vivo](docs/practica-acceso-seguro/imagenes/mapa-epicentros.png)
+
+**Qué muestra el trabajo**
+
+- **Ingesta:** productor en Python cada 60 s que solo publica las novedades, cola Kafka y consumidor idempotente (sin duplicados).
+- **Calidad del dato:** reglas de validación con cuarentena para lo que falla y las 6 dimensiones de calidad medidas con SQL.
+- **Modelo y consultas:** PostgreSQL con tabla de hechos, dimensiones e historial; país asignado por punto en polígono (177 entidades).
+- **API y panel:** FastAPI con filtros y paginación; panel Angular con mapa, tabla y estadísticas.
+- **Acceso seguro a la base:** servidor intermedio en AWS (bastión), túnel SSH y usuario de **solo lectura**; el cuaderno no puede modificar datos.
+- **Análisis:** cuaderno con SQLAlchemy, pandas y Plotly: KPIs con contexto, filtros por magnitud y zona, y mapa de epicentros.
+
+**Tecnologías:** Python · Apache Kafka · PostgreSQL · FastAPI · Angular · Docker · AWS (EC2) · SSH · ngrok · Netlify · Jupyter · pandas · SQLAlchemy · Plotly · Metabase.
+
+El resto de este documento es el informe técnico completo, organizado según la rúbrica de evaluación del módulo.
+
+---
+
 **Pregunta:** ¿dónde se está registrando actividad sísmica y cómo se compara con un periodo histórico equivalente (2025)?
 
 ```text
