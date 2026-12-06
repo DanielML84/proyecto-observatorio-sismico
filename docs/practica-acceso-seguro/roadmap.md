@@ -56,9 +56,10 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · `[-]` descartado ·
 - [x] 3. Asistente inicial y conexión a la base del bastión con `lector` por `host.docker.internal:5433` (comprobado)
 - [x] 4. Modelo «Eventos M≥4» y 8 preguntas guardadas, contrastadas con el cuaderno ⚑ (viven en el volumen de Metabase, no en Git)
 - [x] 4b. Dashboard «Observatorio de actividad sísmica» (layout en Z, un solo azul, ejes en español, nota explicativa) y PDF exportado ⚑
-- [ ] 5. Probar el enlace con CSVs (por confirmar que se puede)
-- [ ] 6. (Opcional) ngrok para verlo desde otro ordenador: requiere PC, túnel y lab encendidos
-- [ ] 7. Al acabar cada sesión: cerrar túnel, `docker compose stop` (nunca `down -v`) y parar la instancia (30/11: pendiente de hacer al terminar)
+- [x] 5. Probar el enlace con CSVs (por confirmar que se puede)  → **hecho 06/12: sección aparte, 495 puntos del periodo en vivo**
+- [x] 6. (Opcional) ngrok para verlo desde otro ordenador: requiere PC, túnel y lab encendidos  → **hecho 06/12 (cuaderno, conclusiones, `cuaderno.html`, `index.html`); falta subir a Netlify**
+- [ ] 6b. **Daniel:** subir `entrega-web` a Netlify (mismo proyecto) y comprobar el enlace en incógnito ⚑
+- [x] 7. Al acabar cada sesión: cerrar túnel, `docker compose stop` (nunca `down -v`) y parar la instancia (30/11: pendiente de hacer al terminar)  → **hecho 06/12**
 
 ## Fase 7 · Entrega del jueves 03/12 (el cuaderno) — PRIORIDAD
 Apartado nuevo del profesor (01/12): *entregar un cuaderno Colab/Jupyter que se conecte a la base de datos del proyecto y muestre un cuadro de mandos con KPIs, gráficas y resumen de datos (tablas, etc.)*. Lo del jueves es seguro. El profesor pidió dejar el ordenador encendido ese día (motivo por confirmar).
@@ -67,7 +68,8 @@ Apartado nuevo del profesor (01/12): *entregar un cuaderno Colab/Jupyter que se 
 - [x] 3. Contraseña pedida con `getpass`, sin secretos en celdas ni en las salidas ⚑
 - [x] 4. Cuaderno **ejecutado y con las salidas guardadas** (`analisis_lector_entrega.ipynb`, 25 celdas) (para que se pueda leer sin ejecutarlo) ⚑
 - [x] 5. Decidido: entrega por capas (web pública + cuaderno HTML + enlace en directo opcional). Antes: decidir si el profesor lo **lee** o lo **ejecuta**. Si lo ejecuta: Jupyter en Docker + ngrok con login de Google (Fase 2 y 3)
-- [ ] 6. Pedir al profesor su correo de Google (solo si hace falta el acceso en vivo)
+- [x] 6. Pedir al profesor su correo de Google (solo si hace falta el acceso en vivo)  → **hecho 06/12 (cuaderno, conclusiones, `cuaderno.html`, `index.html`); falta subir a Netlify**
+- [ ] 6b. **Daniel:** subir `entrega-web` a Netlify (mismo proyecto) y comprobar el enlace en incógnito ⚑
 - [x] 7. Plan B: PDF del dashboard (`metabase/dashboard-observatorio-sismico.pdf`) e informes para estudiar
 - [ ] 8. Si se deja el PC encendido el jueves: sin suspensión, laboratorio activo (mirar el contador de tiempo), túnel abierto, contenedores en marcha
 - [ ] 9. Repasar `defensa-practica.md`
@@ -82,13 +84,14 @@ Apartado nuevo del profesor (01/12): *entregar un cuaderno Colab/Jupyter que se 
 ## Fase 8 · Mejora de nota según la rúbrica (hasta el jueves 10/12/2026)
 El profesor publicó la rúbrica el 03/12 (7 criterios, 10 puntos) y dijo a Daniel que puede modificar lo que quiera hasta el jueves 10/12. Necesita laboratorio de AWS, EC2 en Start, túnel SSH y Docker.
 - [x] 0. Objetivo, audiencia, fases y conclusiones en el cuaderno (celdas de texto) y nombre de la clave fuera del `.ipynb` ⚑
-- [ ] 1. **Extracción:** SQLAlchemy (`create_engine`, `engine.dispose()`), contraseña desde variable de entorno (con `getpass` como alternativa), traer `lat` y `lon`, quitar el `SELECT *` del Anexo A.2 ⚑
-- [ ] 2. **Limpieza:** calidad antes de limpiar en el flujo principal (tipos, nulos, rangos, duplicados de `event_id`), fechas a tipo fecha, mes, rango de magnitud y de profundidad, «En el mar» en lugar de país vacío, un DataFrame agregado por visualización ⚑
-- [ ] 3. **Diseño del cuaderno** igual que la página publicada (título centrado, letra mayor, valores sobre las barras, sin columna «Tipo») ⚑
-- [ ] 4. **Interactividad:** filtros de periodo, magnitud y país o mar que actualicen todo el cuadro; tooltips con lugar, fecha, magnitud y profundidad (propuesta: Plotly con menús y deslizadores, sin probar) ⚑
-- [ ] 5. **Mapa** con `lat` y `lon` (decidir antes si las tarjetas cuentan para el máximo de 7 visualizaciones) ⚑
-- [ ] 6. Volver a ejecutar el cuaderno de principio a fin en un núcleo limpio, actualizar conclusiones, exportar `cuaderno.html` y redesplegar en Netlify (mismo proyecto) ⚑
-- [ ] 7. Actualizar `defensa-practica.md` con lo nuevo y repasarla
+- [x] 1. **Extracción:** SQLAlchemy (`create_engine`, `engine.dispose()`), contraseña desde variable de entorno (con `getpass` como alternativa), traer `lat` y `lon`, quitar el `SELECT *` del Anexo A.2 ⚑  → **hecho 06/12**
+- [x] 2. **Limpieza:** calidad antes de limpiar en el flujo principal (tipos, nulos, rangos, duplicados de `event_id`), fechas a tipo fecha, mes, rango de magnitud y de profundidad, «En el mar» en lugar de país vacío, un DataFrame agregado por visualización ⚑  → **hecho 06/12**
+- [x] 3. **Diseño del cuaderno** igual que la página publicada (título centrado, letra mayor, valores sobre las barras, sin columna «Tipo») ⚑  → **hecho 06/12**
+- [x] 4. **Interactividad:** filtros de periodo, magnitud y país o mar que actualicen todo el cuadro; tooltips con lugar, fecha, magnitud y profundidad (propuesta: Plotly con menús y deslizadores, sin probar) ⚑  → **hecho 06/12: menú de 9 combinaciones (magnitud mínima × zona) y tooltips en el mapa; sin filtro por país concreto ni por fechas**
+- [x] 5. **Mapa** con `lat` y `lon` (decidir antes si las tarjetas cuentan para el máximo de 7 visualizaciones) ⚑  → **hecho 06/12: sección aparte, 495 puntos del periodo en vivo**
+- [x] 6. Volver a ejecutar el cuaderno de principio a fin en un núcleo limpio, actualizar conclusiones, exportar `cuaderno.html` y redesplegar en Netlify (mismo proyecto) ⚑  → **hecho 06/12 (cuaderno, conclusiones, `cuaderno.html`, `index.html`); falta subir a Netlify**
+- [ ] 6b. **Daniel:** subir `entrega-web` a Netlify (mismo proyecto) y comprobar el enlace en incógnito ⚑
+- [x] 7. Actualizar `defensa-practica.md` con lo nuevo y repasarla  → **hecho 06/12**
 - [ ] 8. Al terminar cada sesión: `docker compose stop`, cerrar túnel, Stop (no Terminate) de la EC2
 
 ## Ampliación opcional · MCP con un agente (idea del profesor, 01/12; NO obligatorio)

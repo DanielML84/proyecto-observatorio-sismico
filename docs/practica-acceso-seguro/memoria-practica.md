@@ -44,6 +44,12 @@ Cada decisión indica de dónde sale: clase del profesor, decisión mía o prueb
 | 35 | Escribir 5 conclusiones, la primera con la limitación de los datos en vivo | La rúbrica pide 3 o más; la comparación con 2025 es orientativa porque el sistema no estuvo encendido las 24 h | Rúbrica del profesor (03/12) |
 | 36 | Publicar también el `.ipynb` en el mismo sitio de Netlify | Entrega pide «cuaderno ejecutado»; el enlace sirve el HTML y el `.ipynb` | Decisión mía con Daniel (03/12) |
 | 37 | Plan de mejora hasta el 10/12 (Fase 8 del roadmap) | El profesor permite modificar para mejorar la nota | Profesor, según Daniel (03/12) |
+| 38 | Filtros: un solo menú desplegable con 9 combinaciones (magnitud mínima 4/5/6 × todo el mundo / solo con país / solo en el mar) | Plotly no coordina dos menús; funciona en el HTML publicado sin base de datos | Decisión mía con Daniel (06/12); probado con datos de ejemplo y navegador |
+| 39 | La comparación con 2025 se recalcula con el mismo filtro | Comparar lo equivalente; con referencia 0 se muestra la diferencia absoluta | Decisión mía (06/12) |
+| 40 | Mapa de epicentros como sección aparte, solo periodo en vivo, independiente del menú | No contar entre los 7 elementos (duda sin resolver); 18.302 puntos de 2025 harían el mapa ilegible | Decisión mía con Daniel (06/12) |
+| 41 | Mapa: tamaño = magnitud, color = profundidad en una sola gama azul (clases USGS 0–70, 70–300, ≥300 km) | La profundidad es un orden; la leyenda muestra el recuento por clase | Documentación USGS y decisión mía (06/12) |
+| 42 | Conclusiones ampliadas a 6 (la nueva, sobre el mapa, comprobada con las coordenadas) | Rúbrica: 3 o más conclusiones apoyadas en el análisis | Rúbrica y datos (06/12) |
+| 43 | `cuaderno.html` e `index.html` se generan convirtiendo las figuras de Plotly a HTML | El exportador de Jupyter deja en blanco el formato JSON de Plotly (comprobado) | Comprobado (06/12) |
 
 ## Pendiente de decidir o comprobar (no lo sé)
 - Si las tarjetas de KPI cuentan para el máximo de 5-7 visualizaciones (condiciona el mapa) y cómo puntuará el profesor la interactividad.

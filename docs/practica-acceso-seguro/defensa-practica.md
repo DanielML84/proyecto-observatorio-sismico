@@ -133,7 +133,20 @@ Se conecta a la base con un usuario de solo lectura, cruza con países con `LEFT
 Para divulgación (público interesado y el equipo del observatorio). No es una herramienta de alerta ni de protección civil y no predice terremotos.
 
 **41. ¿Qué conclusiones sacas?**
-(1) El periodo en vivo parece más tranquilo que 2025 (mediana 23 frente a 43), pero es orientativo porque el sistema no estuvo encendido las 24 h. (2) Los grandes terremotos son raros y con pocos días no se pueden comparar (M6,9 frente a M8,8; M≥5 a 4,65 frente a 5,83 por día). (3) El 88 % de los M≥4 de 2025 fueron M4,0-4,9 y solo 145 llegaron a M≥6. (4) El ranking por países solo cuenta los que tienen país (78 % sin país). (5) Mejora: dejar el sistema encendido y añadir filtros y mapa.
+(1) El periodo en vivo parece más tranquilo que 2025 (mediana 23 frente a 43), pero es orientativo porque el sistema no estuvo encendido las 24 h. (2) Los grandes terremotos son raros y con pocos días no se pueden comparar (M6,9 frente a M8,8; M≥5 a 4,65 frente a 5,83 por día). (3) El 88 % de los M≥4 de 2025 fueron M4,0-4,9 y solo 145 llegaron a M≥6. (4) El ranking por países solo cuenta los que tienen país (78 % sin país). (5) En el mapa, el 64 % de los epicentros son superficiales y 48 de los 50 profundos están en el Pacífico occidental. (6) Mejora: dejar el sistema encendido y ampliar filtros (país, fechas) y el mapa con 2025.
 
 **42. ¿Qué mejorarías si tuvieras más tiempo?**
-Filtros de periodo, magnitud y país; un mapa con `lat` y `lon`; variables derivadas (mes, rango de magnitud y de profundidad) y la categoría «En el mar»; SQLAlchemy y contraseña por variable de entorno; y captura continua del sistema.
+Ya están los filtros, el mapa, las variables derivadas, SQLAlchemy y la contraseña por variable de entorno. Faltaría: filtro por país concreto y por rango de fechas, el mapa también con 2025, y capturar datos de forma continua (el sistema no estuvo encendido las 24 h).
+
+**43. ¿Cómo funciona la interactividad?**
+Un menú desplegable con 9 combinaciones: magnitud mínima (4, 5 o 6) y zona (todo el mundo, solo con país, solo en el mar). Plotly dibuja todas las combinaciones y solo deja visible la elegida, así que funciona en el HTML publicado sin base de datos. Al elegir, cambian las tarjetas, la línea, los países, el histograma y la tabla, y 2025 se recalcula con el mismo filtro. En el mapa, el tooltip enseña lugar, fecha, magnitud y profundidad.
+
+**44. ¿Por qué un solo menú y no dos?**
+Plotly no permite que dos menús se coordinen entre sí: cada botón define qué se ve. Con un menú de 9 combinaciones no se rompe nada.
+
+**45. ¿Qué enseña el mapa?**
+Los 495 terremotos M≥4 del periodo en vivo: 317 superficiales (64 %), 128 intermedios y 50 profundos. Se concentran en el borde del Pacífico y el sudeste asiático, y 48 de los 50 profundos están en el Pacífico occidental. Es una foto de 23 días: no predice dónde ocurrirán los próximos. No depende del menú.
+
+**46. ¿Por qué `cuaderno.html` no sale en blanco?**
+El exportador de Jupyter no dibuja el formato JSON de Plotly; antes de exportar convertimos cada figura a HTML con la librería incluida. El mapa de fondo se descarga de internet al abrirlo.
+

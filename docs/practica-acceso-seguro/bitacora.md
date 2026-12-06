@@ -5,6 +5,44 @@ Formato: qué se hizo · decisiones · problemas y solución · commits · dudas
 
 ---
 
+## Sesión 9 · Domingo 06/12/2026 (tarde) · Fase 8: cuaderno mejorado de principio a fin
+
+### Qué se hizo
+1. **Punto 1 · Extracción:** conexión con SQLAlchemy (`create_engine`, `psycopg` 3), variables de entorno con `getpass` como alternativa, `lat` y `lon` en las consultas, Anexo A.2 sin `SELECT *`, `engine.dispose()` al final. Ejecutado por Daniel: mismas cifras que antes.
+2. **Punto 2 · Limpieza:** informe de calidad (tipos, nulos, rangos, duplicados, valores raros) antes de preparar; variables derivadas `fecha`, `mes`, `rango_mag`, `rango_prof` y `pais_zona` («En el mar / sin país»); no se elimina ninguna fila; tablas resumen.
+3. **Punto 3 · Diseño:** el cuaderno usa el estilo de la página publicada (título grande y centrado, letra mayor, valores sobre las barras, tramo 8,0 con 0, tabla sin «Tipo» con subtítulo «los 10 son de magnitud tipo mww», pie con la fuente). La tabla se ajustó a filas de 28 px para que no se corte la última fila.
+4. **Punto 4 · Interactividad:** un menú desplegable con 9 combinaciones (magnitud mínima 4, 5 o 6 × todo el mundo, solo con país, solo en el mar). Cambia a la vez tarjetas, línea, países, histograma y tabla, y recalcula 2025 con el mismo filtro. Probado con datos de ejemplo y en un navegador real; funciona en el HTML sin base de datos.
+5. **Punto 5 · Mapa de epicentros** (sección aparte, no cuenta entre los 7 elementos): tamaño = magnitud, color = profundidad (clases USGS), tooltips con lugar, fecha, magnitud y profundidad. Solo periodo en vivo (495 puntos: 317 superficiales, 128 intermedios, 50 profundos). No depende del menú.
+6. **Punto 6 · Cierre:** conclusiones ampliadas a 6 (nuevo punto sobre el mapa: 64 % superficiales y 48 de los 50 profundos en el Pacífico occidental, comprobado con las coordenadas); lectura y límites actualizada; `analisis_lector_entrega.ipynb` sustituido por la versión final (con salidas guardadas, sin errores); `cuaderno.html` e `index.html` regenerados (cuadro interactivo + mapa).
+
+### Decisiones
+- Un solo menú de 9 opciones, no dos menús: Plotly no coordina dos menús entre sí. No hay filtro por país concreto ni por fechas (más combinaciones, más complejidad).
+- Con M≥6 la tarjeta 3 pasa a «M≥6 por día». Con «solo en el mar» el gráfico de países sale vacío («ninguno»).
+- El mapa va aparte de la cuadrícula por la duda de si las tarjetas cuentan para el máximo de 5–7 visualizaciones.
+- Para `cuaderno.html` hay que convertir las figuras de Plotly a HTML antes de exportar: el exportador de Jupyter las deja en blanco.
+
+### Problemas y solución
+| Problema | Solución |
+|---|---|
+| El menú tapaba el título | Más margen superior y menú más abajo |
+| Última fila de la tabla cortada | Filas de 28 px |
+| Con filtros extremos la referencia de 2025 puede ser 0 | La variación pasa a diferencia absoluta |
+| El mapa de fondo se descarga de internet (no pude verlo desde mi entorno) | Lo comprobó Daniel en su ordenador; en la página hace falta conexión |
+
+### Dudas abiertas (no lo sé)
+- Si cuentan como «visualizaciones» las tarjetas de KPI (condiciona el mapa).
+- Cómo valorará el profesor la interactividad.
+- La cifra exacta del catálogo FDSN para 31/10-22/11.
+
+### Commits (de Daniel)
+- Ver mensajes propuestos en la conversación; incluir `entrega-web/`, `analisis_lector_entrega.ipynb`, los cuadernos de trabajo `analisis_lector_fase8*.ipynb` y estos documentos. **No** `.env`, `policy.yml` ni `*_anterior_copia.html`.
+
+### Siguiente paso
+- Daniel sube `entrega-web` a Netlify (proyecto `unrivaled-chaja-08c584` → Deploys) y comprueba el enlace en incógnito con Ctrl+F5: el filtro y el mapa.
+- Al terminar: `docker compose stop` (nunca `down -v`), cerrar el túnel (Ctrl+C) y Stop (no Terminate) de la EC2.
+
+---
+
 ## Sesión 8 · Jueves 03/12/2026 y domingo 06/12/2026 · Rúbrica del profesor y plan de mejora
 
 ### Qué se hizo
