@@ -13,12 +13,12 @@ Responde a una pregunta concreta: **¿dónde se está registrando actividad sís
 
 | Qué | Dónde |
 |---|---|
-| Cuadro de mando analítico, interactivo (filtros y mapa) | https://unrivaled-chaja-08c584.netlify.app/ |
-| Cuaderno ejecutado, para leer | https://unrivaled-chaja-08c584.netlify.app/cuaderno.html |
+| Cuadro de mando analítico, interactivo (filtros y mapa) | https://danielml84.github.io/proyecto-observatorio-sismico/ |
+| Cuaderno ejecutado, para leer | https://danielml84.github.io/proyecto-observatorio-sismico/cuaderno.html |
 | Panel web con datos reales (Angular) | https://adorable-zabaione-a69bde.netlify.app/ |
 | Vídeo de 5 minutos | https://youtu.be/FvaT1kmd_wQ |
 
-> **Estado:** las páginas son una **copia del 06/12/2026**. La base de datos y la API en vivo no están encendidas de forma permanente.
+> **Estado:** las páginas son una **copia del 06/12/2026**. La base de datos y la API en vivo no están encendidas de forma permanente. El cuadro de mando y el cuaderno tienen además una copia en Netlify: [cuadro de mando](https://unrivaled-chaja-08c584.netlify.app/) · [cuaderno](https://unrivaled-chaja-08c584.netlify.app/cuaderno.html).
 
 | Panel web | Cuadro de mando analítico |
 |---|---|
