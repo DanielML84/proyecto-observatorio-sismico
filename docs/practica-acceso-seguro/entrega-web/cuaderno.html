@@ -7810,6 +7810,58 @@ La conexión usa el usuario de <strong>solo lectura</strong>: este cuaderno no p
 </div>
 </div>
 </div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d8f70197">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Objetivo-y-audiencia">Objetivo y audiencia<a class="anchor-link" href="#Objetivo-y-audiencia">¶</a></h2><ul>
+<li><strong>Objetivo del cuadro de mando:</strong> dar, en una sola pantalla, una lectura rápida de la <strong>actividad sísmica reciente</strong> (terremotos de magnitud ≥ 4) y compararla con un año completo de referencia (<strong>2025</strong>), para saber si el periodo observado es un periodo habitual o no.</li>
+<li><strong>Audiencia:</strong> público interesado en <strong>divulgación</strong> sísmica y el propio equipo del observatorio. <strong>No es una herramienta de alerta ni de protección civil</strong> y no predice terremotos.</li>
+<li><strong>Qué preguntas responde:</strong> ¿cuántos terremotos hay por día frente a un día típico de 2025? ¿qué tan grande fue el mayor? ¿dónde se concentran? ¿cómo se reparten las magnitudes?</li>
+<li><strong>KPIs (3):</strong> mediana diaria de terremotos M ≥ 4, mayor terremoto y terremotos M ≥ 5 por día. Cada uno lleva su <strong>contexto</strong>: la comparación con 2025 y, en la línea diaria, el rango habitual de 2025 (P10–P90).</li>
+</ul>
+<h2 id="Fases-del-cuaderno">Fases del cuaderno<a class="anchor-link" href="#Fases-del-cuaderno">¶</a></h2><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Dónde</th>
+<th>Qué se hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Extracción</td>
+<td>celdas de conexión y «1. Parámetros y datos»</td>
+<td>Conexión de solo lectura a PostgreSQL por el túnel SSH; consultas con <code>LEFT JOIN</code> a <code>pais</code> para no perder los terremotos sin país</td>
+</tr>
+<tr>
+<td>2. Preparación</td>
+<td>«Terremotos por día…» (antes del cuadro de mando)</td>
+<td>Filtros, días sin terremotos contados como 0 y tablas agregadas para cada gráfico</td>
+</tr>
+<tr>
+<td>3. Cuadro de mando</td>
+<td>«2. Cuadro de mando»</td>
+<td>3 KPIs, una línea, barras, histograma y tabla</td>
+</tr>
+<tr>
+<td>4. Conclusiones</td>
+<td>«3. Conclusiones»</td>
+<td>Qué se puede decir con lo que se ve</td>
+</tr>
+<tr>
+<td>Anexo A</td>
+<td>final</td>
+<td>Calidad del dato antes de interpretar: tipos, completitud, país, revisión</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e2eb7056">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8004,6 +8056,26 @@ La conexión usa el usuario de <strong>solo lectura</strong>: este cuaderno no p
 <pre>2025: 18302 terremotos M&gt;=4  |  en vivo: 495 terremotos M&gt;=4
 </pre>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=da277303">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Fase-2-%C2%B7-Preparaci%C3%B3n-de-los-datos">Fase 2 · Preparación de los datos<a class="anchor-link" href="#Fase-2-%C2%B7-Preparaci%C3%B3n-de-los-datos">¶</a></h3><p><strong>Decisiones de limpieza (y por qué):</strong></p>
+<ul>
+<li><strong>Solo M ≥ 4:</strong> el histórico de 2025 solo tiene M ≥ 4; filtrar igual el periodo en vivo permite comparar lo mismo con lo mismo.</li>
+<li><strong>Sin datos de prueba:</strong> se excluye todo <code>source</code> que empiece por <code>prueba</code>.</li>
+<li><strong>Días completos:</strong> se quitan el primer y el último día del feed, incompletos.</li>
+<li><strong>Días sin terremotos = 0:</strong> un día vacío también es un dato; si no se contaran, la mediana saldría inflada.</li>
+<li><strong>Eventos sin país:</strong> no se eliminan. Se conservan con <code>LEFT JOIN</code> (el país queda vacío = «Sin país asignado», casi siempre mar) y solo se dejan fuera del <strong>Top 10 de países</strong>, avisándolo en el subtítulo (78 % en 2025).</li>
+<li><strong>Calidad antes de interpretar:</strong> el análisis de tipos, completitud y revisión está en el <strong>Anexo A</strong>, al final.</li>
+</ul>
+<p>Después se calcula un resultado agregado para cada visualización: serie diaria, top 10 de países, tramos de magnitud y los 10 mayores.</p>
 </div>
 </div>
 </div>
@@ -8274,6 +8346,23 @@ Sin país asignado en 2025: 78 %
 <li><strong>Periodo en vivo:</strong> días completos del 31/10 al 22/11 (el 23/11 está incompleto y se descarta).</li>
 <li><strong>Datos hasta el 23/11:</strong> el sistema entregado estaba apagado desde entonces; esta copia es una foto fija.</li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=409674c4">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="3.-Conclusiones">3. Conclusiones<a class="anchor-link" href="#3.-Conclusiones">¶</a></h2><ol>
+<li><strong>El periodo en vivo parece más tranquilo que un día típico de 2025, pero con cautela.</strong> La mediana diaria de terremotos M ≥ 4 fue <strong>23</strong> frente a <strong>43</strong> en 2025 (rango habitual 31–68) y casi todos los días del periodo quedan por debajo de ese rango. <strong>Límite importante:</strong> el sistema no estuvo encendido las 24 h y el catálogo oficial de USGS devuelve más eventos que nuestra base para el mismo periodo, así que parte de la diferencia es captura incompleta. Para esta audiencia, la comparación es <strong>orientativa</strong>, no un recuento completo.</li>
+<li><strong>Los grandes terremotos son raros y no se pueden comparar con pocos días.</strong> El mayor del periodo fue <strong>M6,9</strong> (Perú, 21/11) frente a <strong>M8,8</strong> en 2025 (Kamchatka). Los M ≥ 5 son <strong>4,65 por día</strong> frente a <strong>5,83</strong> (−20 %), con solo 107 eventos: una base pequeña, donde un evento más o menos cambia mucho el porcentaje.</li>
+<li><strong>La inmensa mayoría de los terremotos M ≥ 4 son moderados.</strong> En 2025, <strong>16.173 de 18.302 (88 %)</strong> tuvieron magnitud entre 4,0 y 4,9; solo <strong>145 (0,8 %)</strong> llegaron a M ≥ 6. Para divulgación, conviene explicar que los terremotos grandes son la excepción.</li>
+<li><strong>El ranking por países solo cuenta una parte.</strong> El <strong>78 %</strong> de los terremotos de 2025 no tiene país asignado (mar o costa), así que China, Chile e Indonesia lideran <strong>entre los que sí tienen país</strong>, no en el total.</li>
+<li><strong>Mejora posible:</strong> dejar el sistema encendido de forma continua para que la comparación en vivo sea completa, y añadir filtros (periodo, magnitud) y un mapa con las coordenadas (<code>lat</code>, <code>lon</code> ya están en la base).</li>
+</ol>
 </div>
 </div>
 </div>

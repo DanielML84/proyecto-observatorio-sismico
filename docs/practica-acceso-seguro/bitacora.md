@@ -5,6 +5,44 @@ Formato: qué se hizo · decisiones · problemas y solución · commits · dudas
 
 ---
 
+## Sesión 8 · Jueves 03/12/2026 y domingo 06/12/2026 · Rúbrica del profesor y plan de mejora
+
+### Qué se hizo
+1. **El profesor publicó la rúbrica** («Criterios de calificación», módulo Sistemas de Big Data 5074, RA2, 10 puntos). Entrega: cuaderno `.ipynb` ejecutado + cuadro de mando (en el cuaderno o exportado a HTML). Siete criterios: extracción (1,5), limpieza (2), objetivo/audiencia/KPIs (1,5), visualizaciones (1,5), diseño (1,5), interactividad (1) y documentación/conclusiones (1).
+2. **Comparado el cuaderno entregado con la rúbrica.** Estimación mía (no es la nota): entre 6,5 y 8,25 sobre 10 con lo que había colgado. Faltaba: objetivo y audiencia por escrito, conclusiones, filtros, variables derivadas, «En el mar», mapa, contraseña desde variable de entorno y SQLAlchemy.
+3. **Añadido al cuaderno** (solo celdas de texto, salidas guardadas intactas): objetivo y audiencia (público de divulgación y equipo; no es alerta ni protección civil), tabla de fases, decisiones de limpieza, y **5 conclusiones** con cifras recalculadas (88 % por debajo de M5, 145 eventos de M≥6, 22 de 23 días por debajo del rango habitual, 78 % sin país). También se quitó el nombre real de la clave SSH del `.ipynb`.
+4. **Entrega:** el enlace público ya valía. El profesor dijo a Daniel que está bien y que **hasta el jueves 10/12 puede modificar lo que quiera para mejorar la nota**. Daniel estaba en clase sin su PC, así que la carpeta nueva se subió después (06/12).
+5. **06/12:** copiados al PC `entrega-web/cuaderno.html`, `entrega-web/analisis_lector_entrega.ipynb` (nuevo, para que el enlace sirva también el `.ipynb`) y `analisis_lector_entrega.ipynb` actualizado. Comprobado: contienen «Objetivo y audiencia» y no tienen el nombre de la clave.
+6. Esquema de la práctica (diagrama) y `defensa-practica-resumen.md` (versión resumida para estudiar).
+
+### Decisiones
+- La audiencia «divulgación» la propuse yo (la rúbrica la pone de ejemplo): **a confirmar por Daniel**.
+- Plan de mejora hasta el 10/12 (Fase 8 del roadmap), de menos a más trabajo: 1 extracción, 2 limpieza, 5 diseño del cuaderno igual que la página publicada, 3 filtros, 4 mapa, 6 reejecutar y documentar.
+- Para los filtros se propone Plotly con menús y deslizadores (funcionan en HTML exportado, sin núcleo de Jupyter). **Propuesta sin probar.**
+
+### Problemas y solución
+| Problema | Solución |
+|---|---|
+| El PC de Daniel estaba apagado y el cuaderno solo podía mejorarse en celdas de texto | Se añadió lo que no necesita base de datos y se dejó el resto para la Fase 8 |
+| La rúbrica nombra `psycopg2` o SQLAlchemy y el cuaderno usa `psycopg` 3 (con el aviso de pandas ocultado) | Pasar a SQLAlchemy en la Fase 8 |
+| El Anexo A.2 usa `SELECT *` (defecto citado en la rúbrica) | Cambiarlo por columnas concretas en la Fase 8 |
+| El cuaderno tiene el estilo antiguo, distinto de la página publicada | Llevar el estilo nuevo al cuaderno (Fase 8) |
+
+### Dudas abiertas (no lo sé)
+- Si cuentan como «visualizaciones» las tarjetas de KPI (máximo 5-7 en la rúbrica); condiciona el mapa.
+- La cifra exacta del catálogo FDSN para 31/10-22/11 (solo se recuerda «setecientos y pico» frente a 495).
+- Cómo corregirá el profesor el apartado de interactividad y la nota mínima para aprobar.
+
+### Commits
+- Pendiente (lo hace Daniel). Mensaje propuesto: `Práctica acceso seguro: objetivo, audiencia y conclusiones en el cuaderno; entrega web actualizada; documentación`.
+  Incluir `entrega-web/`, `analisis_lector_entrega.ipynb`, `jupyter/` (sin `.env` ni `policy.yml`) y los documentos. Fuera: `.env`, `policy.yml`, `index_anterior_copia.html` y `cuaderno_anterior_copia.html`.
+
+### Siguiente paso
+- Daniel sube `entrega-web` a Netlify y comprueba el enlace en incógnito (con Ctrl+F5).
+- Levantar laboratorio, EC2 y túnel y empezar la Fase 8 por los puntos 1 y 2.
+
+---
+
 ## Sesión 7 · Martes 01/12/2026 (tarde-noche) · Entrega web pública, Jupyter con ngrok y requisitos
 
 ### Qué se hizo

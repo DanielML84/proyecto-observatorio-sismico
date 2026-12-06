@@ -79,6 +79,18 @@ Apartado nuevo del profesor (01/12): *entregar un cuaderno Colab/Jupyter que se 
 - [ ] 15. Si el profesor pide el enlace en directo: añadir su correo a `policy.yml` y reiniciar ngrok
 - [ ] 16. Tras la entrega: cambiar `JUPYTER_TOKEN`, `docker compose stop` (nunca `down -v`), Stop de la EC2
 
+## Fase 8 · Mejora de nota según la rúbrica (hasta el jueves 10/12/2026)
+El profesor publicó la rúbrica el 03/12 (7 criterios, 10 puntos) y dijo a Daniel que puede modificar lo que quiera hasta el jueves 10/12. Necesita laboratorio de AWS, EC2 en Start, túnel SSH y Docker.
+- [x] 0. Objetivo, audiencia, fases y conclusiones en el cuaderno (celdas de texto) y nombre de la clave fuera del `.ipynb` ⚑
+- [ ] 1. **Extracción:** SQLAlchemy (`create_engine`, `engine.dispose()`), contraseña desde variable de entorno (con `getpass` como alternativa), traer `lat` y `lon`, quitar el `SELECT *` del Anexo A.2 ⚑
+- [ ] 2. **Limpieza:** calidad antes de limpiar en el flujo principal (tipos, nulos, rangos, duplicados de `event_id`), fechas a tipo fecha, mes, rango de magnitud y de profundidad, «En el mar» en lugar de país vacío, un DataFrame agregado por visualización ⚑
+- [ ] 3. **Diseño del cuaderno** igual que la página publicada (título centrado, letra mayor, valores sobre las barras, sin columna «Tipo») ⚑
+- [ ] 4. **Interactividad:** filtros de periodo, magnitud y país o mar que actualicen todo el cuadro; tooltips con lugar, fecha, magnitud y profundidad (propuesta: Plotly con menús y deslizadores, sin probar) ⚑
+- [ ] 5. **Mapa** con `lat` y `lon` (decidir antes si las tarjetas cuentan para el máximo de 7 visualizaciones) ⚑
+- [ ] 6. Volver a ejecutar el cuaderno de principio a fin en un núcleo limpio, actualizar conclusiones, exportar `cuaderno.html` y redesplegar en Netlify (mismo proyecto) ⚑
+- [ ] 7. Actualizar `defensa-practica.md` con lo nuevo y repasarla
+- [ ] 8. Al terminar cada sesión: `docker compose stop`, cerrar túnel, Stop (no Terminate) de la EC2
+
 ## Ampliación opcional · MCP con un agente (idea del profesor, 01/12; NO obligatorio)
 - [ ] MCP **de Metabase** primero: crea preguntas, modelos y dashboards sin tocar la base real (`lector` sigue siendo de solo lectura). Comprobar en la documentación oficial que la versión 0.65 lo incluye y activar las funciones de IA
 - [ ] MCP de PostgreSQL solo en modo solo lectura. Si hay que crear vistas reales: usuario aparte con `CREATE` solo en un esquema propio, nunca sobre `evento_actual` (propuesta sin probar)

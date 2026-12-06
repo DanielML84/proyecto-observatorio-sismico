@@ -2,7 +2,7 @@
 
 **Aviso importante:** no existe enunciado escrito. Todo lo de abajo es lo que Daniel ha ido contando que dijo el profesor
 (en clase o en la plataforma). Son palabras de Daniel, no del profesor, salvo donde se cita el título exacto del apartado de entrega.
-Última revisión: martes 01/12/2026 (noche).
+Última revisión: domingo 06/12/2026.
 
 Leyenda: 🟢 lo dijo el profesor (según Daniel) · 🔵 decisión nuestra · ❓ no lo sé
 
@@ -26,6 +26,22 @@ Leyenda: 🟢 lo dijo el profesor (según Daniel) · 🔵 decisión nuestra · �
 | 01/12 | Daniel le ha escrito pidiéndole el correo de Google con el que entrará (**sin respuesta aún**) | ❓ |
 | 01/12 (de segunda mano, vía un compañero) | El profesor quiere **ver el dashboard completo**, con la técnica que sea (HTML en Netlify, Streamlit…), y **no hace falta dejar nada encendido el jueves**. Es lo que cuenta el compañero, **no lo ha confirmado el profesor a Daniel** | 🔵 |
 | 01/12 (según Daniel) | KPIs sin objetivos: «no pasa nada»; la comparación con 2025 está bien | 🟢 |
+
+## 1a. Rúbrica publicada por el profesor (03/12/2026)
+Título: «Criterios de calificación · Módulo Sistemas de Big Data (5074) · RA2 Configura cuadros de mando…». Entrega: cuaderno `.ipynb` ejecutado + cuadro de mando (en el cuaderno o exportado a HTML). 10 puntos.
+
+| # | Criterio | Máx. | Lo que pide «Excelente» |
+|---|---|---|---|
+| 1 | Extracción | 1,5 | `psycopg2` o SQLAlchemy, credenciales de variables de entorno, solo columnas necesarias, `LEFT JOIN` con países, coordenadas en la consulta, cerrar la conexión |
+| 2 | Limpieza | 2 | Calidad antes de limpiar, decisión justificada para eventos sin país («En el mar»), fechas a tipo fecha, variables derivadas (mes, rango de magnitud y de profundidad), un DataFrame agregado por visualización |
+| 3 | Objetivo, audiencia y KPIs | 1,5 | Objetivo y audiencia por escrito, 3-5 KPIs relevantes con contexto (media mensual, mes anterior o umbral) |
+| 4 | Visualizaciones | 1,5 | Línea para el tiempo, barras ordenadas, histograma, mapa si hay ubicaciones; sin 3D ni sectores; barras desde cero |
+| 5 | Diseño | 1,5 | Estructura de clase (KPIs arriba, gráfico central, detalle abajo, lectura en Z), máx. 5-7 visualizaciones, paleta de 3-5 colores con significado, etiquetas directas |
+| 6 | Interactividad | 1 | Filtros útiles (periodo, rango de magnitud, país o mar) que actualicen los gráficos, tooltips con lugar, fecha, magnitud y profundidad |
+| 7 | Documentación y conclusiones | 1 | Se ejecuta sin errores, celdas de texto por fase, 3 o más conclusiones útiles para la audiencia |
+
+- El profesor dijo a Daniel (03/12) que el trabajo está bien y que **hasta el jueves 10/12 puede modificar lo que quiera para mejorar la nota** (según Daniel).
+- Hoy (03/12) la entrega era solo el **enlace**.
 
 ## 1b. Lo que hemos hecho en consecuencia (01/12)
 - Entrega por capas: **página web pública** (dashboard interactivo + cuaderno exportado, en Netlify) y, como respaldo, **enlace en directo** (Jupyter + ngrok + login de Google) que solo hace falta si el profesor lo pide.
@@ -60,6 +76,9 @@ Leyenda: 🟢 lo dijo el profesor (según Daniel) · 🔵 decisión nuestra · �
 | Metabase local + dashboard | ✅ Hecho (solo visible en el PC de Daniel) |
 | Página web pública (dashboard + cuaderno HTML) en Netlify | ✅ Publicada y verificada en incógnito |
 | MCP con agente | ⬜ Opcional, no empezado |
+
+## 4b. Estimación frente a la rúbrica (mía, no es la nota)
+Con lo publicado el 01/12: entre 6,5 y 8,25 sobre 10. Faltaba sobre todo interactividad (filtros), variables derivadas y «En el mar», mapa, y objetivo/conclusiones por escrito (estos dos ya añadidos el 03/12). Plan de mejora: Fase 8 del roadmap.
 
 ## 5. Preguntas que solo el profesor puede contestar (en orden de importancia)
 

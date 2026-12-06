@@ -124,3 +124,16 @@ Porque los 10 son de tipo `mww` (magnitud de momento): una columna igual en toda
 
 **38. ¿Por qué hay solo tres KPI y sin objetivos?**
 Son indicadores descriptivos del periodo. La sesión 11 recomienda objetivo o umbral; según tengo entendido, el profesor dijo de palabra que no hacía falta, pero no lo tengo por escrito. No he inventado metas sin una referencia que las justifique.
+
+## Rúbrica y mejoras (sesión 8)
+**39. ¿Cómo cumple tu cuaderno la rúbrica del profesor?**
+Se conecta a la base con un usuario de solo lectura, cruza con países con `LEFT JOIN` para no perder el 78 % sin país, calcula 3 KPIs con contexto (2025), dibuja línea, barras ordenadas, histograma y tabla, está documentado por fases y termina con 5 conclusiones. Lo que me falta y voy a mejorar: filtros, mapa, variables derivadas y «En el mar», y leer la contraseña de una variable de entorno.
+
+**40. ¿Para quién es el cuadro de mando?**
+Para divulgación (público interesado y el equipo del observatorio). No es una herramienta de alerta ni de protección civil y no predice terremotos.
+
+**41. ¿Qué conclusiones sacas?**
+(1) El periodo en vivo parece más tranquilo que 2025 (mediana 23 frente a 43), pero es orientativo porque el sistema no estuvo encendido las 24 h. (2) Los grandes terremotos son raros y con pocos días no se pueden comparar (M6,9 frente a M8,8; M≥5 a 4,65 frente a 5,83 por día). (3) El 88 % de los M≥4 de 2025 fueron M4,0-4,9 y solo 145 llegaron a M≥6. (4) El ranking por países solo cuenta los que tienen país (78 % sin país). (5) Mejora: dejar el sistema encendido y añadir filtros y mapa.
+
+**42. ¿Qué mejorarías si tuvieras más tiempo?**
+Filtros de periodo, magnitud y país; un mapa con `lat` y `lon`; variables derivadas (mes, rango de magnitud y de profundidad) y la categoría «En el mar»; SQLAlchemy y contraseña por variable de entorno; y captura continua del sistema.

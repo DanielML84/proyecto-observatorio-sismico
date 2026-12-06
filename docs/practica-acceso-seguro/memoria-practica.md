@@ -40,8 +40,13 @@ Cada decisión indica de dónde sale: clase del profesor, decisión mía o prueb
 | 31 | Quitar la columna «Tipo» de la tabla de los 10 mayores | Los 10 son `mww` (comprobado), una columna sin variación no informa; queda en el subtítulo | Decisión mía a petición de Daniel (01/12) |
 | 32 | No publicar el nombre real de la clave SSH ni el usuario en el cuaderno | Reduce pistas para un atacante; el profesor no los necesita | Decisión de Daniel (01/12) |
 | 33 | Subir siempre la carpeta `entrega-web` completa al mismo proyecto de Netlify | Cada deploy sustituye el sitio entero; así la URL no cambia | Comprobado (01/12) |
+| 34 | Escribir en el cuaderno objetivo y audiencia (divulgación; no es herramienta de alerta) | La rúbrica los pide por escrito; el objetivo es comparar la actividad reciente con 2025 | Rúbrica del profesor (03/12) y decisión mía, por confirmar |
+| 35 | Escribir 5 conclusiones, la primera con la limitación de los datos en vivo | La rúbrica pide 3 o más; la comparación con 2025 es orientativa porque el sistema no estuvo encendido las 24 h | Rúbrica del profesor (03/12) |
+| 36 | Publicar también el `.ipynb` en el mismo sitio de Netlify | Entrega pide «cuaderno ejecutado»; el enlace sirve el HTML y el `.ipynb` | Decisión mía con Daniel (03/12) |
+| 37 | Plan de mejora hasta el 10/12 (Fase 8 del roadmap) | El profesor permite modificar para mejorar la nota | Profesor, según Daniel (03/12) |
 
 ## Pendiente de decidir o comprobar (no lo sé)
+- Si las tarjetas de KPI cuentan para el máximo de 5-7 visualizaciones (condiciona el mapa) y cómo puntuará el profesor la interactividad.
 - Cifra exacta del catálogo FDSN para 31/10-22/11 (M≥4) y qué parte de la diferencia con 2025 es captura incompleta (hoy: «setecientos y pico» frente a 495).
 - Si al profesor le basta la página pública o quiere el enlace en directo, y su correo de Google.
 - Si el plan gratuito de ngrok permite login de Google y si la URL se mantiene entre arranques del lab.
